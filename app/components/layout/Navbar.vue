@@ -1,214 +1,305 @@
 <!-- app/components/layout/Navbar.vue -->
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Moon, Sun, PhoneCall, Menu, Globe, X } from '@lucide/vue'
+import { ref, computed, watch } from 'vue'
+import { Menu, X } from '@lucide/vue'
+import {
+  DialogRoot,
+  DialogPortal,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from 'reka-ui'
+import { useMediaQuery } from '@vueuse/core'
+
+import AppLogo from '~/components/layout/AppLogo.vue'
+import ThemeToggle from '~/components/layout/ThemeToggle.vue'
+import LanguageSwitch from '~/components/layout/LanguageSwitch.vue'
+import { Button } from '~/components/ui/button'
+import { navItems, consultationPath, languageOptions } from '~/data/navigation'
 import { siteConfig } from '~/data/site-config'
+import { isNavItemActive } from '~/lib/navigation'
+import { useNavbarScroll } from '~/composables/useNavbarScroll'
 
-const colorMode = useColorMode()
-const { locale, setLocale } = useI18n()
-const localePath = useLocalePath()
-
-const isDark = computed(() => colorMode.value === 'dark')
+// Composables & State
+const { isScrolled, isHidden } = useNavbarScroll()
 const isMobileOpen = ref(false)
 
-const toggleTheme = () => {
-  colorMode.preference = isDark.value ? 'light' : 'dark'
+// Route & Locale Resolution
+let routePath = ref('/')
+let routeFullPath = ref('/')
+try {
+  // @ts-ignore
+  if (typeof useRoute === 'function') {
+    // @ts-ignore
+    const route = useRoute()
+    if (route) {
+      watch(
+        () => route.path,
+        (p) => {
+          routePath.value = p || '/'
+        },
+        { immediate: true }
+      )
+      watch(
+        () => route.fullPath,
+        (fp) => {
+          routeFullPath.value = fp || '/'
+        },
+        { immediate: true }
+      )
+    }
+  }
+} catch {
+  // Fallback for testing environments
 }
 
-const toggleLanguage = () => {
-  setLocale(locale.value === 'fa' ? 'en' : 'fa')
+let localeRef = ref('fa')
+let setLocaleFn: (code: any) => any = (code: string) => {
+  localeRef.value = code
+}
+try {
+  // @ts-ignore
+  if (typeof useI18n === 'function') {
+    // @ts-ignore
+    const i18n = useI18n()
+    if (i18n?.locale) {
+      localeRef = i18n.locale
+    }
+    if (i18n?.setLocale) {
+      setLocaleFn = i18n.setLocale
+    }
+  }
+} catch {
+  // Fallback for testing environments
 }
 
-const navItems = [
-  { key: 'nav.home', to: '/' },
-  { key: 'nav.services', to: '/services' },
-  { key: 'nav.portfolio', to: '/projects' },
-  { key: 'nav.about', to: '/about-us' },
-  { key: 'nav.contact', to: '/contact-us' },
-]
+let resolveLocalePath = (path: string) => path
+try {
+  // @ts-ignore
+  if (typeof useLocalePath === 'function') {
+    // @ts-ignore
+    resolveLocalePath = useLocalePath()
+  }
+} catch {
+  // Fallback for testing environments
+}
+
+// Active link calculation
+const isActive = (item: (typeof navItems)[number]) => {
+  const target = resolveLocalePath(item.to)
+  return isNavItemActive({
+    currentPath: routePath.value,
+    targetPath: target,
+    isHome: item.id === 'home',
+  })
+}
+
+// Close mobile menu on route or locale change
+watch(routeFullPath, () => {
+  isMobileOpen.value = false
+})
+
+watch(localeRef, () => {
+  isMobileOpen.value = false
+})
+
+// Close mobile menu when viewport grows to desktop
+const isDesktop = useMediaQuery('(min-width: 1024px)')
+watch(isDesktop, (val) => {
+  if (val) {
+    isMobileOpen.value = false
+  }
+})
 </script>
 
 <template>
-  <nav class="fixed top-0 left-0 right-0 z-50 px-4 py-3 md:py-5 transition-all duration-300">
+  <header
+    class="fixed inset-x-0 top-0 z-50 pointer-events-none transition-[padding,transform] duration-300 motion-reduce:transition-none"
+    :class="[
+      isScrolled ? 'pt-2 md:pt-3' : 'pt-3 md:pt-5',
+      isHidden && !isMobileOpen ? 'max-lg:-translate-y-full' : 'translate-y-0',
+      'focus-within:translate-y-0',
+    ]"
+  >
+    <!-- Skip to main content link for keyboard and screen reader accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 focus:z-60 focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring pointer-events-auto text-xs font-bold transition-all"
+    >
+      {{ $t('nav.skip_to_content') }}
+    </a>
+
     <!-- کپسول شیشه‌ای نوبار اصلی -->
     <div
-      class="max-w-7xl mx-auto rounded-3xl md:rounded-full flex items-center justify-between px-5 md:px-7 py-2.5 md:py-3 border border-border/40 bg-background/80 backdrop-blur-xl shadow-lg relative z-50"
+      class="pointer-events-auto max-w-7xl mx-auto rounded-full flex items-center justify-between px-4 sm:px-6 py-2.5 border transition-[background-color,border-color,box-shadow] duration-300"
+      :class="[
+        isScrolled
+          ? 'border-border/70 dark:border-white/10 bg-background/80 backdrop-blur-xl shadow-lg shadow-primary/10 dark:shadow-primary/20'
+          : 'border-border/30 bg-background/40 backdrop-blur-md',
+      ]"
     >
-      <!-- ابزارهای دسکتاپ (چپ) -->
-      <div class="hidden lg:flex items-center gap-3">
-        <button
-          @click="toggleTheme"
-          type="button"
-          class="h-9 w-9 rounded-full border border-border/60 bg-secondary/40 hover:bg-accent flex items-center justify-center transition-colors cursor-pointer text-foreground"
-          :aria-label="isDark ? 'تم روشن' : 'تم تیره'"
-        >
-          <Sun v-if="isDark" class="h-4 w-4" />
-          <Moon v-else class="h-4 w-4" />
-        </button>
-
-        <button
-          @click="toggleLanguage"
-          type="button"
-          class="h-9 px-3 rounded-full border border-border/60 bg-secondary/40 hover:bg-accent flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer text-foreground"
-        >
-          <Globe class="h-3.5 w-3.5 text-primary" />
-          <span>{{ locale === 'fa' ? 'EN' : 'فا' }}</span>
-        </button>
-
-        <a :href="`tel:${siteConfig.contact.rawMobile}`">
-          <button
-            type="button"
-            class="h-9 px-5 rounded-full bg-primary text-primary-foreground font-bold text-xs flex items-center gap-2 shadow-lg shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-          >
-            <span>{{ $t('nav.consultation') }}</span>
-            <PhoneCall class="h-3.5 w-3.5" />
-          </button>
-        </a>
+      <!-- ۱. سلول لوگو (شروع در دو حالت RTL/LTR) -->
+      <div class="flex-1 flex items-center justify-start">
+        <AppLogo />
       </div>
 
-      <!-- منوی اصلی و لوگو دسکتاپ (راست) -->
-      <div class="hidden lg:flex items-center gap-8">
-        <ul class="flex items-center gap-7">
-          <li v-for="item in navItems" :key="item.key">
-            <NuxtLink
-              :to="localePath(item.to)"
-              class="text-sm font-bold text-muted-foreground hover:text-primary transition-colors relative group py-1"
-              active-class="text-primary font-black"
-            >
-              {{ $t(item.key) }}
-              <span
-                class="absolute -bottom-1 right-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"
-              ></span>
+      <!-- ۲. سلول منوی اصلی دسکتاپ (دقیقاً وسط) -->
+      <div class="hidden lg:flex items-center justify-center shrink-0">
+        <nav :aria-label="$t('nav.main_menu')">
+          <ul class="flex items-center gap-1 xl:gap-2">
+            <li v-for="item in navItems" :key="item.id">
+              <NuxtLink
+                :to="resolveLocalePath(item.to)"
+                :aria-current="isActive(item) ? 'page' : undefined"
+                :class="[
+                  'h-10 px-3.5 xl:px-4 rounded-full flex items-center text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  isActive(item)
+                    ? 'bg-primary/10 text-primary font-semibold'
+                    : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground font-medium',
+                ]"
+              >
+                {{ $t(item.labelKey) }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- ۳. سلول کنترل‌ها و عملیات (پایان در دو حالت RTL/LTR) -->
+      <div class="flex-1 flex items-center justify-end gap-2 sm:gap-3">
+        <!-- ابزارهای دسکتاپ -->
+        <div class="hidden lg:flex items-center gap-2">
+          <LanguageSwitch />
+          <ThemeToggle />
+          <Button
+            as-child
+            class="rounded-full h-10 px-5 font-semibold shadow-lg shadow-primary/25 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <NuxtLink :to="resolveLocalePath(consultationPath)">
+              {{ $t('nav.consultation') }}
             </NuxtLink>
-          </li>
-        </ul>
-
-        <NuxtLink :to="localePath('/')" class="flex items-center justify-center">
-          <img
-            src="/Logo.png"
-            :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
-            class="h-9 w-auto dark:hidden object-contain"
-          />
-          <img
-            src="/darkLogo.png"
-            :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
-            class="h-9 w-auto hidden dark:block object-contain"
-          />
-        </NuxtLink>
-      </div>
-
-      <!-- نمای موبایل -->
-      <div class="lg:hidden flex items-center justify-between w-full">
-        <!-- لوگوی موبایل -->
-        <NuxtLink :to="localePath('/')" class="flex items-center justify-center">
-          <img
-            src="/Logo.png"
-            :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
-            class="h-8 w-auto dark:hidden object-contain"
-          />
-          <img
-            src="/darkLogo.png"
-            :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
-            class="h-8 w-auto hidden dark:block object-contain"
-          />
-        </NuxtLink>
-
-        <!-- دکمه‌های کنترل موبایل -->
-        <div class="flex items-center gap-2">
-          <button
-            @click="toggleTheme"
-            type="button"
-            class="h-9 w-9 rounded-full border border-border/60 bg-secondary/40 flex items-center justify-center text-foreground cursor-pointer"
-          >
-            <Sun v-if="isDark" class="h-4 w-4" />
-            <Moon v-else class="h-4 w-4" />
-          </button>
-
-          <button
-            @click="toggleLanguage"
-            type="button"
-            class="h-9 px-2.5 rounded-full border border-border/60 bg-secondary/40 text-xs font-bold text-foreground cursor-pointer"
-          >
-            {{ locale === 'fa' ? 'EN' : 'فا' }}
-          </button>
-
-          <button
-            @click="isMobileOpen = !isMobileOpen"
-            type="button"
-            class="h-9 w-9 rounded-xl border border-primary/20 bg-primary/10 text-primary flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors"
-            :aria-label="isMobileOpen ? 'بستن منو' : 'باز کردن منو'"
-          >
-            <X v-if="isMobileOpen" class="h-5 w-5" />
-            <Menu v-else class="h-5 w-5" />
-          </button>
+          </Button>
         </div>
+
+        <!-- دکمه همبرگری موبایل -->
+        <button
+          type="button"
+          class="lg:hidden h-11 w-11 rounded-full bg-primary/10 text-primary hover:bg-primary/20 flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          :aria-label="$t('nav.open_menu')"
+          @click="isMobileOpen = true"
+        >
+          <Menu class="h-5 w-5" />
+        </button>
       </div>
     </div>
 
-    <!-- منوی کشویی اختصاصی موبایل (تمام صفحه با ترنزیشن نرم) -->
-    <Teleport to="body">
-      <Transition
-        enter-active-class="transition duration-300 ease-out"
-        enter-from-class="opacity-0"
-        enter-to-class="opacity-100"
-        leave-active-class="transition duration-200 ease-in"
-        leave-from-class="opacity-100"
-        leave-to-class="opacity-0"
-      >
-        <div
-          v-if="isMobileOpen"
-          class="fixed inset-0 z-50 bg-background/95 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24"
+    <!-- منوی دیالوگ موبایل (Reka UI Dialog) -->
+    <DialogRoot v-model:open="isMobileOpen">
+      <DialogPortal>
+        <DialogContent
+          class="fixed inset-0 z-50 h-dvh bg-background/95 backdrop-blur-2xl flex flex-col justify-between p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] animate-in fade-in duration-200 motion-reduce:animate-none overflow-y-auto"
         >
-          <!-- دکمه بستن در بالای منوی بازشده -->
-          <div class="absolute top-5 left-5 right-5 flex items-center justify-between">
-            <button
-              @click="isMobileOpen = false"
-              type="button"
-              class="h-10 w-10 rounded-full border border-border/60 bg-secondary/50 flex items-center justify-center text-foreground cursor-pointer hover:bg-accent"
-            >
-              <X class="h-5 w-5" />
-            </button>
-            <img
-              src="/Logo.png"
-              alt="Logo"
-              class="h-8 w-auto dark:hidden object-contain"
-            />
-            <img
-              src="/darkLogo.png"
-              alt="Logo"
-              class="h-8 w-auto hidden dark:block object-contain"
-            />
-          </div>
+          <DialogTitle class="sr-only">
+            {{ $t('nav.menu_title') }}
+          </DialogTitle>
+          <DialogDescription class="sr-only">
+            {{ $t('nav.menu_description') }}
+          </DialogDescription>
 
-          <!-- لیست صفحات منو -->
-          <div class="flex flex-col gap-3 my-auto">
-            <NuxtLink
-              v-for="item in navItems"
-              :key="item.key"
-              :to="localePath(item.to)"
-              @click="isMobileOpen = false"
-              class="px-5 py-3.5 rounded-2xl text-lg font-bold text-muted-foreground hover:text-primary hover:bg-secondary/40 transition-all flex items-center justify-between"
-              active-class="text-primary! bg-primary/10! font-black"
-            >
-              <span>{{ $t(item.key) }}</span>
-              <span class="w-2 h-2 rounded-full bg-primary/40"></span>
-            </NuxtLink>
-          </div>
-
-          <!-- دکمه تماس پایین منو -->
-          <div class="pt-6 border-t border-border/50">
-            <a :href="`tel:${siteConfig.contact.rawMobile}`" class="block w-full">
+          <!-- ردیف بالای منوی موبایل: لوگو و دکمه بستن -->
+          <div class="flex items-center justify-between">
+            <AppLogo @click="isMobileOpen = false" />
+            <DialogClose as-child>
               <button
                 type="button"
-                class="w-full h-13 rounded-2xl bg-primary text-primary-foreground font-black text-base flex items-center justify-center gap-2.5 shadow-xl shadow-primary/25 cursor-pointer active:scale-95 transition-all"
+                class="h-11 w-11 rounded-full border border-border/60 bg-secondary/50 flex items-center justify-center text-foreground hover:bg-accent cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                :aria-label="$t('nav.close_menu')"
               >
-                <PhoneCall class="h-5 w-5" />
-                <span>{{ $t('nav.consultation') }}</span>
+                <X class="h-5 w-5" />
               </button>
-            </a>
+            </DialogClose>
           </div>
-        </div>
-      </Transition>
-    </Teleport>
-  </nav>
+
+          <!-- لیست لینک‌های منوی موبایل -->
+          <nav :aria-label="$t('nav.menu_title')" class="my-auto py-6">
+            <ul class="flex flex-col">
+              <li
+                v-for="(item, idx) in navItems"
+                :key="item.id"
+                class="animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none"
+                :style="{ animationDelay: `${idx * 45}ms` }"
+              >
+                <NuxtLink
+                  :to="resolveLocalePath(item.to)"
+                  :aria-current="isActive(item) ? 'page' : undefined"
+                  :class="[
+                    'text-2xl font-semibold py-4 flex items-center justify-between border-b border-border/50 transition-colors ps-3 border-s-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm',
+                    isActive(item)
+                      ? 'border-s-primary text-primary font-bold'
+                      : 'border-s-transparent text-muted-foreground hover:text-foreground',
+                  ]"
+                  @click="isMobileOpen = false"
+                >
+                  <span>{{ $t(item.labelKey) }}</span>
+                </NuxtLink>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- بخش فوتر منوی موبایل (کنترل تم، زبان، دکمه CTA و تماس) -->
+          <div class="space-y-4 pt-6">
+            <!-- سوئیچ زبان سگمنتد -->
+            <div
+              role="group"
+              :aria-label="$t('nav.language')"
+              class="grid grid-cols-2 p-1 rounded-2xl bg-secondary/50 border border-border/40"
+            >
+              <button
+                v-for="opt in languageOptions"
+                :key="opt.code"
+                type="button"
+                :aria-pressed="localeRef === opt.code"
+                :lang="opt.code"
+                :class="[
+                  'h-10 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center justify-center',
+                  localeRef === opt.code
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground',
+                ]"
+                @click="setLocaleFn(opt.code)"
+              >
+                {{ opt.label }}
+              </button>
+            </div>
+
+            <!-- تغییر تم تمام عرض ۴۴ پیکسلی -->
+            <ThemeToggle class="w-full h-11 justify-center rounded-2xl border border-border/50 bg-secondary/30" />
+
+            <!-- دکمه مشاوره رایگان تمام عرض -->
+            <Button
+              as-child
+              class="w-full h-13 rounded-2xl font-bold text-base shadow-xl shadow-primary/25 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <NuxtLink :to="resolveLocalePath(consultationPath)" @click="isMobileOpen = false">
+                {{ $t('nav.consultation') }}
+              </NuxtLink>
+            </Button>
+
+            <!-- لینک تماس تلفنی بدون نقض تگ a در button -->
+            <div class="text-center pt-1">
+              <a
+                :href="`tel:${siteConfig.contact.rawMobile}`"
+                class="inline-block text-xs font-medium text-muted-foreground hover:text-foreground transition-colors p-1"
+              >
+                <bdi dir="ltr">{{
+                  localeRef === 'fa' ? siteConfig.contact.mobile : siteConfig.contact.rawMobile
+                }}</bdi>
+              </a>
+            </div>
+          </div>
+        </DialogContent>
+      </DialogPortal>
+    </DialogRoot>
+  </header>
 </template>

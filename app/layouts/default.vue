@@ -30,7 +30,7 @@ useHead({
   <div class="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-500 selection:bg-primary selection:text-primary-foreground">
     <NuxtLoadingIndicator color="repeating-linear-gradient(to right, #3b82f6 0%, #8b5cf6 100%)" />
     <Navbar />
-    <main class="grow pt-24">
+    <main id="main-content" class="grow pt-24">
       <slot />
     </main>
     <Footer />
