@@ -17,11 +17,8 @@
     "skip_to_content": "Skip to main content"
   },
   "hero": {
-    "badge": "Next-Gen Intelligent Solutions",
-    "title_start": "Grow Your Business with",
-    "title_highlight": "The Power of Tech",
-    "title_end": "",
-    "description": "At Vihan Dade Gostar Zagros, we leverage cutting-edge AI and modern software architectures to drive digital transformation.",
+    "title": "From data to decisions",
+    "description": "Vihan builds custom software, mobile apps and AI systems for businesses, from data analytics and computer vision to web platforms.",
     "cta_primary": "Request Consultation",
     "cta_secondary": "View Projects"
   },
