@@ -17,10 +17,14 @@
     "skip_to_content": "Skip to main content"
   },
   "hero": {
-    "title": "From data to decisions",
+    "badge": "Next-Gen Intelligent Solutions",
+    "title": "From data to {highlight}",
+    "title_highlight": "decisions",
     "description": "Vihan builds custom software, mobile apps and AI systems for businesses, from data analytics and computer vision to web platforms.",
     "cta_primary": "Request Consultation",
-    "cta_secondary": "View Projects"
+    "cta_secondary": "View Projects",
+    "status_label": "Core Engine",
+    "status_value": "System online"
   },
   "services_section": {
     "badge": "Our Services",
