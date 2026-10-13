@@ -5,7 +5,16 @@
     "portfolio": "Portfolio",
     "about": "About Us",
     "contact": "Contact Us",
-    "consultation": "Free Consultation"
+    "consultation": "Free Consultation",
+    "toggle_theme": "Toggle theme",
+    "switch_language": "Switch language to {language}",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "main_menu": "Main menu",
+    "menu_title": "Navigation menu",
+    "menu_description": "Links to the main pages of the site",
+    "language": "Language",
+    "skip_to_content": "Skip to main content"
   },
   "hero": {
     "badge": "Next-Gen Intelligent Solutions",

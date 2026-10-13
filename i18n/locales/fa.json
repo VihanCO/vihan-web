@@ -5,7 +5,16 @@
     "portfolio": "پروژه‌ها",
     "about": "درباره ما",
     "contact": "تماس با ما",
-    "consultation": "مشاوره رایگان"
+    "consultation": "مشاوره رایگان",
+    "toggle_theme": "تغییر تم",
+    "switch_language": "تغییر زبان به {language}",
+    "open_menu": "باز کردن منو",
+    "close_menu": "بستن منو",
+    "main_menu": "منوی اصلی",
+    "menu_title": "منوی پیمایش",
+    "menu_description": "پیوند به صفحات اصلی سایت",
+    "language": "زبان",
+    "skip_to_content": "پرش به محتوای اصلی"
   },
   "hero": {
     "badge": "نسل جدید راهکارهای هوشمند",

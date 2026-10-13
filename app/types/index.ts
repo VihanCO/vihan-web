@@ -115,3 +115,16 @@ export interface Testimonial {
   avatar: string
   rating: number
 }
+
+export interface NavItem {
+  id: string
+  labelKey: string
+  to: string
+}
+
+export interface LanguageOption {
+  code: 'fa' | 'en'
+  label: string
+  short: string
+}
+
