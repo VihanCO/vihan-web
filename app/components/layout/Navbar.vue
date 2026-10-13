@@ -155,7 +155,7 @@ watch(isDesktop, (val) => {
                 :class="[
                   'h-10 px-3.5 xl:px-4 rounded-full flex items-center text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive(item)
-                    ? 'bg-primary/10 text-primary font-semibold'
+                    ? 'bg-primary/10 text-primary font-medium'
                     : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground font-medium',
                 ]"
               >
