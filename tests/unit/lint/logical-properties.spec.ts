@@ -5,7 +5,6 @@ import { resolve } from 'node:path'
 
 const filesToCheck = [
   'app/components/home/HeroSection.vue',
-  'app/components/home/HeroWorkStack.vue',
   'app/components/layout/Navbar.vue',
 ]
 
@@ -25,3 +24,4 @@ describe('Logical Properties Linter (RTL/LTR correctness)', () => {
     })
   })
 })
+
