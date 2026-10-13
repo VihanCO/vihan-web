@@ -1,7 +1,7 @@
 # Hero Section Redesign & Accessibility Health Report
 
-**Date:** 2026-10-13  
-**Role:** Principal Nuxt 4 Architect, Senior UI/UX Engineer & Accessibility Specialist  
+**Date:** 2026-10-13
+**Role:** Principal Nuxt 4 Architect, Senior UI/UX Engineer & Accessibility Specialist
 **Project:** Vihan (Nuxt 4, Vue 3, Tailwind CSS v4, Shadcn-Vue, Reka-UI, @nuxtjs/i18n)
 
 ---
@@ -155,3 +155,97 @@ f4b99fc refactor(layout): rebuild Navbar with Reka dialog menu and logical RTL l
 918c911 feat(nav): add active-route helper and navbar scroll composable
 250a1b1 feat(nav): add navigation data, types and i18n keys
 ```
+
+---
+
+## 8. Hero Correction & Visual Identity Restoration
+
+### 8.1 Rejection of the Showcase Work Stack
+The product owner rejected the portfolio "work stack" concept from the previous iteration. While technically performant and localized, the stacked cards presentation appeared visually flat, lost the dynamic technological presence of the landing page, and departed from Vihan's core brand identity.
+
+### 8.2 Restored Visual Elements
+The original visual identity has been restored:
+- **Dot-Grid Background**: Radial dot-grid overlay with elliptical gradient mask (`[background-image:radial-gradient(var(--border)_1px,transparent_1px)]`).
+- **Dual Atmosphere Glows**: Restored both glowing ambient blobs (top-end primary glow and bottom-start chart-2 glow).
+- **Hero Badge**: Restored the pill badge with ping animation and `Sparkles` icon (`hero.badge`).
+- **Gradient-Accent Headline**: Restored the distinctive accent typography with the hand-drawn swoosh SVG underline.
+- **AI Node-Graph SVG**: Restored the central network graph featuring pulsing nodes, dashed interconnects, and atmospheric glow.
+- **Floating Status Card**: Restored the glassmorphic card with the pulsing `Cpu` icon.
+- **Directional CTAs**: Restored high-energy button sizes with interactive hover scale and icon motions.
+
+### 8.3 Implemented Fixes & Architectural Rationales
+
+1. **Logical Properties & RTL/LTR Symmetry**:
+   - Replaced `text-right` with `text-start`.
+   - Replaced physical offsets (`-right-32`, `-left-32`, `border-r-4 border-r-primary`, `-right-4 sm:right-0`, `left-0`) with logical equivalents (`-end-32`, `-start-32`, `border-s-4 border-s-primary`, `end-0 top-1/2 -translate-y-1/2`, `start-0`).
+   - Guarded by automated linter `tests/unit/lint/logical-properties.spec.ts`.
+
+2. **Headline Composition via `<i18n-t>`**:
+   - Replaced fragmented keys (`title_start`, `title_highlight`, `title_end`) with a single sentence template `hero.title` using named placeholder `{highlight}`.
+   - Interpolated `<template #highlight>` containing the token-driven symmetric gradient (`bg-linear-to-r from-primary via-chart-2 to-primary bg-clip-text text-transparent`) and swoosh SVG (`absolute inset-x-0 -bottom-2 w-full`).
+   - Applied `text-balance` to eliminate orphan words and dynamic line height (`leading-[1.15] rtl:leading-[1.35] ltr:tracking-tight`).
+
+3. **Accessible CTA Actions & Direction-Aware Motion**:
+   - Primary CTA routes to `localePath(consultationPath)` (`/contact-us`), eliminating the previous direct `tel:` link. Secondary CTA routes to `localePath('/projects')`.
+   - Composed using Shadcn `Button as-child` with `<NuxtLink>`, producing semantic `<a>` tags with zero nested `<button>` tags.
+   - Primary button features an `ArrowRight` icon mirrored in RTL (`rtl:-scale-x-100`) with hover nudge oriented to reading direction (`group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5`).
+   - All interactive scale and translate transformations include `motion-reduce:transform-none`.
+
+4. **Natural Mobile DOM Hierarchy**:
+   - Eliminated mobile visual reordering (`order-1` / `order-2`).
+   - Text column is first in DOM and first on mobile viewports; the visual graphic follows below with responsive sizing (`max-w-xs sm:max-w-sm lg:max-w-[28rem]`).
+   - On `lg` screens, text column sits at the inline start and the graphic at the inline end.
+
+5. **Floating Status Card Repositioning & Full Localization**:
+   - Replaced hardcoded Persian strings with localized keys: `hero.status_label` ("Core Engine" / "هسته هوشمند") and `hero.status_value` ("System online" / "سیستم فعال").
+   - Applied `ltr:tracking-widest` to preserve Persian cursive typography.
+   - Repositioned card to vertical center along the inline end edge (`end-0 top-1/2 -translate-y-1/2`), ensuring it never covers any graph node (nodes sit at 20% and 80% coordinates).
+
+6. **OKLCH Color Drop-Shadow Correction**:
+   - Replaced invalid `drop-shadow-[0_0_40px_rgba(var(--primary),0.25)]` with CSS Color Module 4 color-mix: `drop-shadow-[0_0_40px_color-mix(in_oklch,var(--primary)_25%,transparent)]`.
+
+7. **Token-Compliant Color & Reduced-Motion Safety**:
+   - Replaced raw `bg-blue-600/15` with theme token `bg-chart-2/15`.
+   - Added `motion-reduce:animate-none` to all looping animations (ping, pulse).
+
+8. **Fixed Navbar Clearance**:
+   - Configured `pt-28 lg:pt-32` on `min-h-svh` flex container, clearing the floating header and ensuring content is above the fold.
+   - Added `aria-labelledby="hero-title"` referencing the level-1 heading.
+
+### 8.4 Verification Output
+
+- **Vitest Unit Tests**:
+  - Ran `npx vitest run`: 14 test suites, 72 tests passed, 0 failures.
+  - `HeroSection.spec.ts` passed 5/5 tests (single h1 with full localized sentence in fa/en, primary CTA href without `tel:`, valid anchor tags without buttons, zero Arabic characters in EN DOM, and localized status card).
+  - `logical-properties.spec.ts` passed 2/2 tests (zero physical directional classes in `HeroSection.vue` and `Navbar.vue`).
+- **TypeScript Typecheck**:
+  - Ran `npx nuxi typecheck`: `Type check passed in 3.97s.` with exit code 0.
+- **Production Build**:
+  - Ran `npm run build`: Nitro node-server built in 14.3s with exit code 0.
+
+### 8.5 Version Control History (Restoration)
+
+#### Git Status
+```
+On branch main
+Your branch is ahead of 'origin/main' by 14 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+```
+
+#### Git Log (`git log --oneline -10`)
+```
+273b2e6 feat(hero): restore original visual identity with layout and accessibility fixes
+32b0661 chore(i18n): update hero translation keys with badge and status
+a40b19a refactor(hero): remove rejected showcase stack and test suites
+c7fab75 docs: add hero redesign and audit report
+9b646a7 feat(hero): rebuild HeroSection with logical layout and accessibility
+954cd88 feat(hero): introduce HeroWorkStack showcase component
+9e9251a feat(projects): add showcase projects selection utility
+6cc0994 chore(i18n): consolidate hero headline and description keys
+6fdf2ae fix(navbar): preserve font-medium on active desktop links
+d108e27 docs: add navbar redesign report
+```
+
+
