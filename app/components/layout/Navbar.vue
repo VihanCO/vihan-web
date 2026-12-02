@@ -1,25 +1,18 @@
 <!-- app/components/layout/Navbar.vue -->
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
-import { Menu, X } from '@lucide/vue'
-import {
-  DialogRoot,
-  DialogPortal,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from 'reka-ui'
+import { ref, watch } from 'vue'
+import { Menu } from '@lucide/vue'
 import { useMediaQuery } from '@vueuse/core'
 
 import AppLogo from '~/components/layout/AppLogo.vue'
 import ThemeToggle from '~/components/layout/ThemeToggle.vue'
 import LanguageSwitch from '~/components/layout/LanguageSwitch.vue'
+import NavbarMobileMenu from '~/components/layout/NavbarMobileMenu.vue'
 import { Button } from '~/components/ui/button'
-import { navItems, consultationPath, languageOptions } from '~/data/navigation'
-import { siteConfig } from '~/data/site-config'
+import { navItems, consultationPath } from '~/data/navigation'
 import { isNavItemActive } from '~/lib/navigation'
 import { useNavbarScroll } from '~/composables/useNavbarScroll'
+import { useSafeLocalePath } from '~/composables/useSafeLocalePath'
 
 // Composables & State
 const { isScrolled, isHidden } = useNavbarScroll()
@@ -74,16 +67,7 @@ try {
   // Fallback for testing environments
 }
 
-let resolveLocalePath = (path: string) => path
-try {
-  // @ts-ignore
-  if (typeof useLocalePath === 'function') {
-    // @ts-ignore
-    resolveLocalePath = useLocalePath()
-  }
-} catch {
-  // Fallback for testing environments
-}
+const resolveLocalePath = useSafeLocalePath()
 
 // Active link calculation
 const isActive = (item: (typeof navItems)[number]) => {
@@ -194,112 +178,13 @@ watch(isDesktop, (val) => {
       </div>
     </div>
 
-    <!-- منوی دیالوگ موبایل (Reka UI Dialog) -->
-    <DialogRoot v-model:open="isMobileOpen">
-      <DialogPortal>
-        <DialogContent
-          class="fixed inset-0 z-50 h-dvh bg-background/95 backdrop-blur-2xl flex flex-col justify-between p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] animate-in fade-in duration-200 motion-reduce:animate-none overflow-y-auto"
-        >
-          <DialogTitle class="sr-only">
-            {{ $t('nav.menu_title') }}
-          </DialogTitle>
-          <DialogDescription class="sr-only">
-            {{ $t('nav.menu_description') }}
-          </DialogDescription>
-
-          <!-- ردیف بالای منوی موبایل: لوگو و دکمه بستن -->
-          <div class="flex items-center justify-between">
-            <AppLogo @click="isMobileOpen = false" />
-            <DialogClose as-child>
-              <button
-                type="button"
-                class="h-11 w-11 rounded-full border border-border/60 bg-secondary/50 flex items-center justify-center text-foreground hover:bg-accent cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                :aria-label="$t('nav.close_menu')"
-              >
-                <X class="h-5 w-5" />
-              </button>
-            </DialogClose>
-          </div>
-
-          <!-- لیست لینک‌های منوی موبایل -->
-          <nav :aria-label="$t('nav.menu_title')" class="my-auto py-6">
-            <ul class="flex flex-col">
-              <li
-                v-for="(item, idx) in navItems"
-                :key="item.id"
-                class="animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none"
-                :style="{ animationDelay: `${idx * 45}ms` }"
-              >
-                <NuxtLink
-                  :to="resolveLocalePath(item.to)"
-                  :aria-current="isActive(item) ? 'page' : undefined"
-                  :class="[
-                    'text-2xl font-semibold py-4 flex items-center justify-between border-b border-border/50 transition-colors ps-3 border-s-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm',
-                    isActive(item)
-                      ? 'border-s-primary text-primary font-bold'
-                      : 'border-s-transparent text-muted-foreground hover:text-foreground',
-                  ]"
-                  @click="isMobileOpen = false"
-                >
-                  <span>{{ $t(item.labelKey) }}</span>
-                </NuxtLink>
-              </li>
-            </ul>
-          </nav>
-
-          <!-- بخش فوتر منوی موبایل (کنترل تم، زبان، دکمه CTA و تماس) -->
-          <div class="space-y-4 pt-6">
-            <!-- سوئیچ زبان سگمنتد -->
-            <div
-              role="group"
-              :aria-label="$t('nav.language')"
-              class="grid grid-cols-2 p-1 rounded-2xl bg-secondary/50 border border-border/40"
-            >
-              <button
-                v-for="opt in languageOptions"
-                :key="opt.code"
-                type="button"
-                :aria-pressed="localeRef === opt.code"
-                :lang="opt.code"
-                :class="[
-                  'h-10 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center justify-center',
-                  localeRef === opt.code
-                    ? 'bg-background text-foreground shadow-sm'
-                    : 'text-muted-foreground hover:text-foreground',
-                ]"
-                @click="setLocaleFn(opt.code)"
-              >
-                {{ opt.label }}
-              </button>
-            </div>
-
-            <!-- تغییر تم تمام عرض ۴۴ پیکسلی -->
-            <ThemeToggle class="w-full h-11 justify-center rounded-2xl border border-border/50 bg-secondary/30" />
-
-            <!-- دکمه مشاوره رایگان تمام عرض -->
-            <Button
-              as-child
-              class="w-full h-13 rounded-2xl font-bold text-base shadow-xl shadow-primary/25 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <NuxtLink :to="resolveLocalePath(consultationPath)" @click="isMobileOpen = false">
-                {{ $t('nav.consultation') }}
-              </NuxtLink>
-            </Button>
-
-            <!-- لینک تماس تلفنی بدون نقض تگ a در button -->
-            <div class="text-center pt-1">
-              <a
-                :href="`tel:${siteConfig.contact.rawMobile}`"
-                class="inline-block text-xs font-medium text-muted-foreground hover:text-foreground transition-colors p-1"
-              >
-                <bdi dir="ltr">{{
-                  localeRef === 'fa' ? siteConfig.contact.mobile : siteConfig.contact.rawMobile
-                }}</bdi>
-              </a>
-            </div>
-          </div>
-        </DialogContent>
-      </DialogPortal>
-    </DialogRoot>
+    <!-- منوی دیالوگ موبایل -->
+    <NavbarMobileMenu
+      v-model:open="isMobileOpen"
+      :locale="localeRef"
+      :is-active="isActive"
+      :resolve-locale-path="resolveLocalePath"
+      :set-locale="setLocaleFn"
+    />
   </header>
 </template>

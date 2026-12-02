@@ -9,46 +9,16 @@ import {
   ArrowUpLeft
 } from '@lucide/vue'
 
+import { capabilities } from '~/data/capabilities'
+
 const localePath = useLocalePath()
 
-const capabilities = [
-  {
-    id: 'business-analysis',
-    title: 'آنالیز کسب‌وکار',
-    description: 'تحلیل دقیق داده‌های تجاری برای شناسایی نقاط رشد و بهینه‌سازی استراتژی‌های فروش با هوش مصنوعی.',
-    icon: ChartColumn,
-    glazeCard: 'from-cyan-500/[0.07] via-card/80 to-blue-500/[0.09] dark:from-cyan-500/[0.12] dark:via-card/60 dark:to-blue-500/[0.14] border-cyan-500/20 hover:border-cyan-500/45',
-    glazeHover: 'from-cyan-500/15 to-blue-500/15',
-    glazeIcon: 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400 border-cyan-500/25 group-hover:bg-cyan-500 group-hover:text-white group-hover:shadow-cyan-500/30',
-  },
-  {
-    id: 'modern-ai',
-    title: 'هوشمندسازی نوین',
-    description: 'پیاده‌سازی مدل‌های یادگیری ماشین برای خودکارسازی تصمیمات پیچیده و افزایش دقت عملیاتی.',
-    icon: BrainCircuit,
-    glazeCard: 'from-teal-500/[0.07] via-card/80 to-emerald-500/[0.09] dark:from-teal-500/[0.12] dark:via-card/60 dark:to-emerald-500/[0.14] border-teal-500/20 hover:border-teal-500/45',
-    glazeHover: 'from-teal-500/15 to-emerald-500/15',
-    glazeIcon: 'bg-teal-500/12 text-teal-600 dark:text-teal-400 border-teal-500/25 group-hover:bg-teal-500 group-hover:text-white group-hover:shadow-teal-500/30',
-  },
-  {
-    id: 'intelligent-automation',
-    title: 'اتوماسیون هوشمند',
-    description: 'حذف کارهای تکراری و خسته‌کننده با استفاده از ربات‌های نرم‌افزاری و الگوریتم‌های هوشمند.',
-    icon: Cpu,
-    glazeCard: 'from-sky-500/[0.07] via-card/80 to-indigo-500/[0.09] dark:from-sky-500/[0.12] dark:via-card/60 dark:to-indigo-500/[0.14] border-sky-500/20 hover:border-sky-500/45',
-    glazeHover: 'from-sky-500/15 to-indigo-500/15',
-    glazeIcon: 'bg-sky-500/12 text-sky-600 dark:text-sky-400 border-sky-500/25 group-hover:bg-sky-500 group-hover:text-white group-hover:shadow-sky-500/30',
-  },
-  {
-    id: 'big-data',
-    title: 'تحلیل داده‌های حجیم',
-    description: 'پردازش و استخراج بینش‌های ارزشمند از کلان‌داده‌ها (Big Data) برای پیش‌بینی دقیق بازار.',
-    icon: DatabaseZap,
-    glazeCard: 'from-emerald-500/[0.07] via-card/80 to-cyan-500/[0.09] dark:from-emerald-500/[0.12] dark:via-card/60 dark:to-cyan-500/[0.14] border-emerald-500/20 hover:border-emerald-500/45',
-    glazeHover: 'from-emerald-500/15 to-cyan-500/15',
-    glazeIcon: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border-emerald-500/25 group-hover:bg-emerald-500 group-hover:text-white group-hover:shadow-emerald-500/30',
-  },
-]
+const iconMap = {
+  ChartColumn,
+  BrainCircuit,
+  Cpu,
+  DatabaseZap,
+} as const
 </script>
 
 <template>
@@ -101,7 +71,7 @@ const capabilities = [
               :class="item.glazeIcon"
             >
               <component
-                :is="item.icon"
+                :is="iconMap[item.iconName]"
                 class="h-8 w-8 transition-transform duration-500 group-hover:scale-110"
               />
             </div>

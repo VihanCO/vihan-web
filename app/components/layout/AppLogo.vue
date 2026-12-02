@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'vue'
 import { ref, computed } from 'vue'
 import { siteConfig } from '~/data/site-config'
 import { cn } from '~/lib/utils'
+import { useSafeLocalePath } from '~/composables/useSafeLocalePath'
 
 interface Props {
   class?: HTMLAttributes['class']
@@ -25,16 +26,7 @@ try {
   // Fallback for non-Nuxt contexts (e.g. testing)
 }
 
-let resolveLocalePath = (path: string) => path
-try {
-  // @ts-ignore
-  if (typeof useLocalePath === 'function') {
-    // @ts-ignore
-    resolveLocalePath = useLocalePath()
-  }
-} catch {
-  // Fallback for non-Nuxt contexts
-}
+const resolveLocalePath = useSafeLocalePath()
 
 const altText = computed(() => {
   return localeRef.value === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en

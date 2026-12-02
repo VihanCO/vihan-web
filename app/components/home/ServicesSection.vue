@@ -21,6 +21,7 @@ import 'swiper/css'
 
 import { services } from '~/data/services'
 import { useLocalized } from '~/composables/useLocalized'
+import { getServiceColorClasses } from '~/lib/service-theme'
 
 const { l, currentLocale } = useLocalized()
 const localePath = useLocalePath()
@@ -55,36 +56,6 @@ const iconMap: Record<string, any> = {
   Smartphone,
   ChartColumn: BarChart3,
   BarChart3,
-}
-
-const getColorClasses = (color: string) => {
-  switch (color) {
-    case 'blue':
-      return {
-        bg: 'bg-blue-500',
-        text: 'text-blue-500',
-        glow: 'group-hover:shadow-blue-500/20',
-      }
-    case 'emerald':
-      return {
-        bg: 'bg-emerald-500',
-        text: 'text-emerald-500',
-        glow: 'group-hover:shadow-emerald-500/20',
-      }
-    case 'purple':
-      return {
-        bg: 'bg-purple-500',
-        text: 'text-purple-500',
-        glow: 'group-hover:shadow-purple-500/20',
-      }
-    case 'amber':
-    default:
-      return {
-        bg: 'bg-amber-500',
-        text: 'text-amber-500',
-        glow: 'group-hover:shadow-amber-500/20',
-      }
-  }
 }
 </script>
 
@@ -162,12 +133,12 @@ const getColorClasses = (color: string) => {
         >
           <div
             class="h-full group relative p-8 md:p-10 rounded-[2.5rem] bg-card/50 backdrop-blur-md border border-border/60 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden flex flex-col justify-between"
-            :class="getColorClasses(service?.color || 'blue').glow"
+            :class="getServiceColorClasses(service?.color || 'blue').glow"
           >
             <!-- هاله محو داخلی کارت هنگام هاور -->
             <div
               class="absolute -top-12 -left-12 w-40 h-40 opacity-0 group-hover:opacity-30 blur-[60px] rounded-full transition-opacity duration-700 pointer-events-none"
-              :class="getColorClasses(service?.color || 'blue').bg"
+              :class="getServiceColorClasses(service?.color || 'blue').bg"
             ></div>
 
             <div class="relative z-10 flex flex-col h-full">
@@ -175,7 +146,7 @@ const getColorClasses = (color: string) => {
               <div class="flex items-start justify-between mb-8">
                 <div
                   class="w-16 h-16 rounded-3xl flex items-center justify-center text-white shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
-                  :class="getColorClasses(service?.color || 'blue').bg"
+                  :class="getServiceColorClasses(service?.color || 'blue').bg"
                 >
                   <component :is="iconMap[service?.icon || 'Cpu'] || Cpu" class="h-8 w-8" />
                 </div>
