@@ -62,7 +62,8 @@ onUnmounted(() => {
 <template>
   <div
     ref="targetRef"
-    class="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[transform,opacity] motion-reduce:transition-none motion-reduce:transform-none"
+    class="transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none"
+    :class="!isVisible ? 'will-change-[transform,opacity]' : ''"
     :style="{
       transitionDelay: `${props.delay}ms`,
       opacity: isVisible ? 1 : 0,

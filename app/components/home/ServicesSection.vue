@@ -14,41 +14,16 @@ import {
 } from '@lucide/vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
-import type { Swiper as SwiperType } from 'swiper'
 
 // استایل‌های Swiper
 import 'swiper/css'
 
 import { services } from '~/data/services'
-import { useLocalized } from '~/composables/useLocalized'
+import { useRtlSwiper } from '~/composables/useRtlSwiper'
 import { getServiceColorClasses } from '~/lib/service-theme'
 
-const { l, currentLocale } = useLocalized()
+const { l, currentLocale, isRTL, onSwiperInit, handlePrev, handleNext } = useRtlSwiper()
 const localePath = useLocalePath()
-
-const swiperInstance = ref<SwiperType | null>(null)
-const isRTL = computed(() => currentLocale.value === 'fa')
-
-const onSwiperInit = (swiper: SwiperType) => {
-  swiperInstance.value = swiper
-}
-
-// ناوبری هوشمند متناسب با RTL و LTR
-const handlePrev = () => {
-  if (isRTL.value) {
-    swiperInstance.value?.slideNext()
-  } else {
-    swiperInstance.value?.slidePrev()
-  }
-}
-
-const handleNext = () => {
-  if (isRTL.value) {
-    swiperInstance.value?.slidePrev()
-  } else {
-    swiperInstance.value?.slideNext()
-  }
-}
 
 const iconMap: Record<string, any> = {
   Cpu,
@@ -62,8 +37,8 @@ const iconMap: Record<string, any> = {
 <template>
   <section class="w-full py-20 md:py-28 relative overflow-hidden bg-background">
     <!-- افکت‌های نوری پس‌زمینه -->
-    <div class="absolute top-1/4 -right-20 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute bottom-1/4 -left-20 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/4 -right-20 w-[28rem] h-[28rem] bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_14%,transparent)_0%,transparent_70%)] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 -left-20 w-[28rem] h-[28rem] bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_70%)] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <!-- هدر سکشن همراه دکمه‌های کنترل لوپ -->

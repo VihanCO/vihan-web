@@ -139,7 +139,7 @@ import {
 
       <!-- هاله نوری پشت گرافیک -->
       <div
-        class="absolute inset-4 bg-primary/20 rounded-full blur-[90px] -z-10 pointer-events-none"
+        class="absolute -inset-6 bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_22%,transparent)_0%,transparent_70%)] -z-10 pointer-events-none"
       />
     </div>
   </div>

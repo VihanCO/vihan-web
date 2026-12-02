@@ -85,7 +85,7 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-500 selection:bg-primary selection:text-primary-foreground">
+  <div class="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
     <NuxtLoadingIndicator color="repeating-linear-gradient(to right, #3b82f6 0%, #8b5cf6 100%)" />
     <Navbar />
     <main id="main-content" class="grow pt-24">

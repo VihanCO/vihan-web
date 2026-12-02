@@ -42,8 +42,16 @@ const targetLanguage = computed<LanguageOption>(() => {
   return found || (languageOptions[1] as LanguageOption)
 })
 
-const switchLanguage = () => {
-  setLocaleFn(targetLanguage.value.code)
+const isSwitching = ref(false)
+
+const switchLanguage = async () => {
+  if (isSwitching.value) return
+  isSwitching.value = true
+  try {
+    await setLocaleFn(targetLanguage.value.code)
+  } finally {
+    isSwitching.value = false
+  }
 }
 </script>
 

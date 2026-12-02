@@ -10,36 +10,13 @@ import {
 } from '@lucide/vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
-import type { Swiper as SwiperType } from 'swiper'
 
 import 'swiper/css'
 
 import { testimonials } from '~/data/testimonials'
-import { useLocalized } from '~/composables/useLocalized'
+import { useRtlSwiper } from '~/composables/useRtlSwiper'
 
-const { l, currentLocale } = useLocalized()
-const swiperInstance = ref<SwiperType | null>(null)
-const isRTL = computed(() => currentLocale.value === 'fa')
-
-const onSwiperInit = (swiper: SwiperType) => {
-  swiperInstance.value = swiper
-}
-
-const handlePrev = () => {
-  if (isRTL.value) {
-    swiperInstance.value?.slideNext()
-  } else {
-    swiperInstance.value?.slidePrev()
-  }
-}
-
-const handleNext = () => {
-  if (isRTL.value) {
-    swiperInstance.value?.slidePrev()
-  } else {
-    swiperInstance.value?.slideNext()
-  }
-}
+const { l, currentLocale, isRTL, onSwiperInit, handlePrev, handleNext } = useRtlSwiper()
 </script>
 
 <template>

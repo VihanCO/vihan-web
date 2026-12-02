@@ -37,6 +37,10 @@ export default defineNuxtConfig({
     },
   },
 
+  nitro: {
+    compressPublicAssets: true,
+  },
+
   shadcn: {
     prefix: '',
     componentDir: '@/components/ui',

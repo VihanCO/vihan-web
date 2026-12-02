@@ -15,18 +15,18 @@ const resolveLocalePath = useSafeLocalePath()
     aria-labelledby="hero-title"
     class="relative min-h-svh w-full flex items-center justify-center pt-32 lg:pt-36 pb-16 md:pb-24 overflow-hidden bg-background"
   >
-    <!-- پس‌زمینه شبکه‌ای (Grid Pattern) و افکت‌های نوری Aurora -->
+    <!-- پس‌زمینه شبکه‌ای (Grid Pattern) و افکت‌های نوری Aurora بدون بار blur روی GPU -->
     <div
       class="absolute inset-0 opacity-[0.12] dark:opacity-20 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,#000_70%,transparent_100%)] pointer-events-none"
     />
     <div
-      class="absolute -top-36 -end-28 w-[26rem] md:w-[36rem] h-[26rem] md:h-[36rem] bg-primary/20 dark:bg-primary/25 rounded-full blur-[130px] pointer-events-none"
+      class="absolute -top-36 -end-28 w-[28rem] md:w-[40rem] h-[28rem] md:h-[40rem] bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_22%,transparent)_0%,transparent_70%)] pointer-events-none"
     />
     <div
-      class="absolute top-1/3 start-1/4 w-72 md:w-[26rem] h-72 md:h-[26rem] bg-[#04204a]/[0.07] dark:bg-[#04204a]/45 rounded-full blur-[120px] pointer-events-none"
+      class="absolute top-1/3 start-1/4 w-80 md:w-[30rem] h-80 md:h-[30rem] bg-[radial-gradient(circle,rgba(4,32,74,0.09)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(4,32,74,0.45)_0%,transparent_70%)] pointer-events-none"
     />
     <div
-      class="absolute -bottom-32 -start-32 w-80 md:w-[30rem] h-80 md:h-[30rem] bg-cyan-500/15 dark:bg-cyan-400/15 rounded-full blur-[130px] pointer-events-none"
+      class="absolute -bottom-32 -start-32 w-80 md:w-[34rem] h-80 md:h-[34rem] bg-[radial-gradient(circle,rgba(6,182,212,0.16)_0%,transparent_70%)] pointer-events-none"
     />
 
     <div
