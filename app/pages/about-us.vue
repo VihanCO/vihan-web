@@ -20,6 +20,13 @@ import { teamMembers } from '~/data/team'
 import { coreValues } from '~/data/about'
 import { siteConfig } from '~/data/site-config'
 import { useLocalized } from '~/composables/useLocalized'
+import { usePageSeo } from '~/composables/usePageSeo'
+
+usePageSeo({
+  titleKey: 'seo.about.title',
+  descriptionKey: 'seo.about.description',
+  path: '/about-us',
+})
 
 const { l } = useLocalized()
 const localePath = useLocalePath()

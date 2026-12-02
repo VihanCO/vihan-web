@@ -5,6 +5,13 @@ import { projects } from '~/data/projects'
 import { useProjectFilter } from '~/composables/useProjectFilter'
 import ProjectsFilterBar from '~/components/projects/ProjectsFilterBar.vue'
 import ProjectsGrid from '~/components/projects/ProjectsGrid.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
+
+usePageSeo({
+  titleKey: 'seo.projects.title',
+  descriptionKey: 'seo.projects.description',
+  path: '/projects',
+})
 
 const {
   activeCategory,

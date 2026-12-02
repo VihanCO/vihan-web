@@ -193,15 +193,15 @@ const getColorClasses = (color: string) => {
               </p>
 
               <!-- قابلیت‌های سرویس -->
-              <div class="pt-6 border-t border-border/40 mt-auto">
-                <p class="text-xs font-bold mb-3 text-muted-foreground uppercase tracking-wider">
+              <div class="pt-5 border-t border-border/40 mt-auto">
+                <p class="text-[11px] font-bold mb-3 text-muted-foreground/80 uppercase tracking-wider">
                   {{ $t('services_section.features_title') }}
                 </p>
                 <div class="flex flex-wrap gap-2">
                   <span
                     v-for="(feat, idx) in (service?.features ?? [])"
                     :key="idx"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-background/70 border border-border/60 text-xs font-medium text-foreground group-hover:border-primary/30 transition-all"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/[0.06] dark:bg-primary/[0.12] border border-primary/15 text-xs font-medium text-foreground/90 shadow-xs group-hover:bg-primary/[0.10] group-hover:border-primary/30 transition-all duration-300"
                   >
                     <CircleCheck class="h-3.5 w-3.5 text-primary shrink-0" />
                     <span>{{ feat ? l(feat) : '' }}</span>

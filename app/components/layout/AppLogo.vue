@@ -53,13 +53,13 @@ const altText = computed(() => {
   >
     <!-- TODO: Add explicit width and height attributes when intrinsic image dimensions are standardized -->
     <img
-      src="/Logo.png"
+      src="/logo.svg"
       :alt="altText"
       class="h-8 lg:h-9 w-auto dark:hidden object-contain"
       loading="eager"
     />
     <img
-      src="/darkLogo.png"
+      src="/logo-dark.svg"
       :alt="altText"
       class="h-8 lg:h-9 w-auto hidden dark:block object-contain"
       loading="eager"

@@ -5,25 +5,83 @@ import Footer from '~/components/layout/Footer.vue'
 import { siteConfig } from '~/data/site-config'
 
 const { locale } = useI18n()
+const config = useRuntimeConfig()
+const siteUrl = String(config.public.siteUrl || 'https://vihan.tech').replace(/\/+$/, '')
 
-// داخل app/layouts/default.vue در تابع useHead:
-useHead({
+const i18nHead = useLocaleHead({
+  dir: true,
+  lang: true,
+  seo: true,
+})
+
+const jsonLd = computed(() => {
+  const isFa = locale.value === 'fa'
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteUrl}/#organization`,
+        name: isFa ? siteConfig.legalName.fa : siteConfig.legalName.en,
+        alternateName: isFa ? siteConfig.name.fa : siteConfig.name.en,
+        url: siteUrl,
+        logo: `${siteUrl}/logo.svg`,
+        email: siteConfig.contact.email,
+        telephone: siteConfig.contact.rawMobile,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: isFa ? siteConfig.contact.address.fa : siteConfig.contact.address.en,
+          addressLocality: isFa ? 'تهران' : 'Tehran',
+          addressCountry: 'IR',
+        },
+        sameAs: [
+          siteConfig.socials.github,
+          siteConfig.socials.linkedin,
+          siteConfig.socials.twitter,
+          siteConfig.socials.instagram,
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: isFa ? siteConfig.legalName.fa : siteConfig.legalName.en,
+        description: isFa ? siteConfig.slogan.fa : siteConfig.slogan.en,
+        publisher: { '@id': `${siteUrl}/#organization` },
+        inLanguage: isFa ? 'fa-IR' : 'en-US',
+      },
+    ],
+  })
+})
+
+useHead(() => ({
   htmlAttrs: {
-    lang: computed(() => locale.value),
-    dir: computed(() => (locale.value === 'fa' ? 'rtl' : 'ltr')),
+    lang: i18nHead.value.htmlAttrs?.lang ?? locale.value,
+    dir: i18nHead.value.htmlAttrs?.dir ?? (locale.value === 'fa' ? 'rtl' : 'ltr'),
   },
   titleTemplate: (titleChunk) => {
     const siteName = locale.value === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en
     return titleChunk ? `${titleChunk} | ${siteName}` : siteName
   },
-  link: [
-    { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-    { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon_io/apple-touch-icon.png' },
-    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon_io/favicon-32x32.png' },
-    { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon_io/favicon-16x16.png' },
-    { rel: 'manifest', href: '/favicon_io/site.webmanifest' },
+  meta: [
+    ...(i18nHead.value.meta ?? []),
   ],
-})
+  link: [
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon/favicon.svg' },
+    { rel: 'icon', type: 'image/x-icon', href: '/favicon/favicon.ico' },
+    { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon/apple-touch-icon.png' },
+    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon/favicon-32.png' },
+    { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon/favicon-48.png' },
+    { rel: 'manifest', href: '/favicon/site.webmanifest' },
+    ...(i18nHead.value.link ?? []),
+  ],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: jsonLd.value,
+    },
+  ],
+}))
 </script>
 
 <template>

@@ -16,12 +16,12 @@ const localePath = useLocalePath()
         <div class="lg:col-span-4 space-y-6">
           <NuxtLink :to="localePath('/')" class="flex items-center gap-3">
             <img
-              src="/Logo.png"
+              src="/logo.svg"
               :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
               class="h-9 w-auto dark:hidden object-contain"
             />
             <img
-              src="/darkLogo.png"
+              src="/logo-dark.svg"
               :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
               class="h-9 w-auto hidden dark:block object-contain"
             />

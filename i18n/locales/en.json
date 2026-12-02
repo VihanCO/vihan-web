@@ -24,7 +24,22 @@
     "cta_primary": "Request Consultation",
     "cta_secondary": "View Projects",
     "status_label": "Core Engine",
-    "status_value": "System online"
+    "status_value": "System online",
+    "metric_1_value": "99.9%",
+    "metric_1_label": "System Uptime",
+    "metric_2_value": "Custom",
+    "metric_2_label": "Tailored AI Engine",
+    "metric_3_value": "24/7",
+    "metric_3_label": "Active Monitoring",
+    "scroll_down": "Scroll to capabilities",
+    "visual_title": "Intelligent Data Stream",
+    "visual_accuracy_value": "99.4%",
+    "visual_accuracy_label": "Model Precision",
+    "visual_latency_value": "12ms",
+    "visual_latency_label": "Real-time Inference",
+    "visual_step_1": "Data Ingestion",
+    "visual_step_2": "Neural Analysis",
+    "visual_step_3": "Smart Decision"
   },
   "services_section": {
     "badge": "Our Services",
@@ -88,5 +103,27 @@
     "copyright": "All rights reserved for Vihan Dade Gostar Zagros Co. © 2026",
     "terms": "Terms & Conditions",
     "privacy": "Privacy Policy"
+  },
+  "seo": {
+    "home": {
+      "title": "From Data to Decisions | Custom AI & Software Engineering",
+      "description": "Vihan Dade Gostar Zagros builds custom AI systems, data analytics, computer vision, mobile apps, and scalable web platforms for modern businesses."
+    },
+    "services": {
+      "title": "Services & Technical Solutions",
+      "description": "Explore Vihan's specialized services in artificial intelligence, machine learning, intelligent automation, big data analytics, and enterprise software."
+    },
+    "projects": {
+      "title": "Projects & Portfolio",
+      "description": "Discover Vihan's benchmark projects across artificial intelligence, modern web platforms, and enterprise applications."
+    },
+    "about": {
+      "title": "About Us",
+      "description": "Meet the team, vision, and engineering values behind Vihan Dade Gostar Zagros."
+    },
+    "contact": {
+      "title": "Contact Us & Free Consultation",
+      "description": "Get in touch with Vihan's engineering and AI specialists for a free technical consultation."
+    }
   }
 }

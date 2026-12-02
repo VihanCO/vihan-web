@@ -19,6 +19,13 @@ import {
 import { services, workflowSteps } from '~/data/services'
 import { siteConfig } from '~/data/site-config'
 import { useLocalized } from '~/composables/useLocalized'
+import { usePageSeo } from '~/composables/usePageSeo'
+
+usePageSeo({
+  titleKey: 'seo.services.title',
+  descriptionKey: 'seo.services.description',
+  path: '/services',
+})
 
 const { l, currentLocale } = useLocalized()
 const localePath = useLocalePath()

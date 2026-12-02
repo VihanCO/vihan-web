@@ -2,6 +2,13 @@
 <script setup lang="ts">
 import ContactChannels from '~/components/contact/ContactChannels.vue'
 import ContactForm from '~/components/contact/ContactForm.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
+
+usePageSeo({
+  titleKey: 'seo.contact.title',
+  descriptionKey: 'seo.contact.description',
+  path: '/contact-us',
+})
 </script>
 
 <template>
