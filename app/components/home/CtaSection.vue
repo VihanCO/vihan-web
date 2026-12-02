@@ -34,7 +34,7 @@ const localePath = useLocalePath()
               class="h-14 px-8 rounded-full bg-primary text-primary-foreground font-black text-base flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
             >
               <PhoneCall class="h-4 w-4" />
-              <span>تماس مستقیم با کارشناسان</span>
+              <span>{{ $t('contact_section.cta_call') }}</span>
             </button>
           </a>
 
@@ -44,7 +44,7 @@ const localePath = useLocalePath()
               class="h-14 px-8 rounded-full border border-border bg-background/80 hover:bg-secondary text-foreground font-bold text-base flex items-center gap-2.5 transition-all cursor-pointer"
             >
               <Mail class="h-4 w-4 text-primary" />
-              <span>ارسال فرم درخواست پروژه</span>
+              <span>{{ $t('contact_section.cta_form') }}</span>
             </button>
           </NuxtLink>
         </div>

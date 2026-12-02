@@ -12,14 +12,16 @@ usePageSeo({
 </script>
 
 <template>
-  <div class="py-12 md:py-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden" dir="rtl">
+  <div class="py-12 md:py-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden">
     <!-- بخش تیتر و معرفی -->
     <div class="text-center mb-16 md:mb-20 space-y-6">
       <h1 class="text-3xl sm:text-4xl md:text-6xl font-black tracking-tight text-foreground">
-        بیا درباره <span class="text-primary underline underline-offset-8 decoration-primary/20">ایده‌ات</span> گپ بزنیم
+        {{ $t('contact_section.title_start') }}
+        <span class="text-primary underline underline-offset-8 decoration-primary/20">{{ $t('contact_section.title_highlight') }}</span>
+        {{ $t('contact_section.title_end') }}
       </h1>
       <p class="text-muted-foreground text-base md:text-xl max-w-3xl mx-auto leading-relaxed">
-        تیم ما آماده است تا پیچیده‌ترین چالش‌های فنی و ایده‌های نوآورانه شما را به راهکارهای هوشمند و پایدار تبدیل کند.
+        {{ $t('contact_section.subtitle') }}
       </p>
     </div>
 

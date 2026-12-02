@@ -20,13 +20,13 @@ const iconMap: Record<string, any> = {
       <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
           <Workflow class="h-3.5 w-3.5" />
-          <span>متدولوژی پیاده‌سازی</span>
+          <span>{{ $t('services_page.workflow_badge') }}</span>
         </div>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight">
-          مسیر اجرای پروژه در <span class="text-primary">ویهان</span>
+          {{ $t('services_page.workflow_title_start') }} <span class="text-primary">{{ $t('services_page.workflow_title_highlight') }}</span>
         </h2>
         <p class="text-muted-foreground text-sm sm:text-base">
-          چهار گام شفاف و تضمین‌شده از ایده تا راه‌اندازی بدون غافلگیری یا تأخیر زمانی
+          {{ $t('services_page.workflow_description') }}
         </p>
       </div>
 

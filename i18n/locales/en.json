@@ -45,7 +45,30 @@
     "badge": "Our Services",
     "title": "Solutions for Tomorrow's World",
     "description": "Delivering scalable software and tailored AI solutions to transform your business.",
-    "features_title": "Key Features:"
+    "features_title": "Key Features:",
+    "view_all": "Explore All Services & Technical Specs"
+  },
+  "capabilities_section": {
+    "badge": "Our Capabilities",
+    "title_start": "Solutions for",
+    "title_highlight": "Tomorrow's World",
+    "description": "Leveraging cutting-edge IT engineering and applied AI, we build solutions that keep your business ahead of the curve.",
+    "explore": "Explore Service"
+  },
+  "stats_section": {
+    "title": "Built for Intelligent Transformation",
+    "description": "At {company}, we combine modern software engineering with applied AI to go beyond delivery — we are your {partner} for building future-ready systems.",
+    "partner": "technology partner",
+    "specialists_label": "Core Engineering Specialists",
+    "projects_label": "Platforms & Systems Delivered",
+    "technologies_label": "Modern Frameworks & Stacks",
+    "cta": "Learn More About Our Team"
+  },
+  "testimonials_section": {
+    "badge": "Client Voices",
+    "title_start": "What Our Clients",
+    "title_highlight": "Say About Us",
+    "description": "Feedback and real-world impact shared by leaders and organizations who trusted our engineering team."
   },
   "process_section": {
     "badge": "How We Work",
@@ -55,7 +78,11 @@
     "badge": "Portfolio",
     "title": "Our Recent Projects",
     "description": "A curated collection of our benchmark projects across AI, web engineering, and mobile apps.",
-    "search_placeholder": "Search projects...",
+    "view_details": "View Technical Details",
+    "search_placeholder": "Search projects, tags...",
+    "reset_filters": "Reset Filters",
+    "empty_title": "No Projects Found",
+    "empty_description": "No projects matched your search query or selected category. Try adjusting your filters.",
     "categories": {
       "all": "All",
       "ai": "AI & ML",
@@ -63,7 +90,53 @@
       "mobile": "Mobile",
       "dashboard": "Dashboard"
     },
-    "view_project": "View Project"
+    "view_project": "View Details"
+  },
+  "services_page": {
+    "badge": "Services & Expertise",
+    "title_start": "Software Engineering &",
+    "title_highlight": "Scalable AI Solutions",
+    "description": "From cloud-native enterprise platforms to custom deep learning pipelines, we partner with you for sustainable digital transformation.",
+    "features_heading": "Key Capabilities & Standards:",
+    "guarantee": "Enterprise security protocols & delivery guarantee",
+    "request_service": "Request Consultation for This Service",
+    "workflow_badge": "Delivery Methodology",
+    "workflow_title_start": "How We Deliver at",
+    "workflow_title_highlight": "Vihan",
+    "workflow_description": "Four transparent, battle-tested stages from discovery to production launch—with zero surprises.",
+    "cta_title": "Have a Custom Project in Mind?",
+    "cta_description": "Speak directly with our technical leads or send us your requirements to receive an architecture blueprint and timeline estimate.",
+    "cta_call": "Call Us Directly",
+    "cta_form": "Submit Project Inquiry"
+  },
+  "projects_page": {
+    "badge": "Projects & Case Studies",
+    "title_start": "Showcase of",
+    "title_highlight": "Innovation",
+    "title_end": "& Craft",
+    "description": "Selected benchmark projects spanning applied artificial intelligence, modern web platforms, and enterprise applications."
+  },
+  "about_page": {
+    "badge": "About Us",
+    "title_start": "At",
+    "title_end": "we push the boundaries of software",
+    "description": "Vihan was founded to bridge the gap between modern operational business needs and breakthroughs in artificial intelligence and big data. We believe technology should never feel complex—it should serve as a durable competitive edge that streamlines workflows and drives smarter decisions.",
+    "stat_specialists": "Core Technical Specialists",
+    "stat_projects": "Delivered Systems",
+    "stat_technologies": "Frameworks & Technologies",
+    "mission_title": "Our Mission & Vision",
+    "mission_quote": "\"To become the premier hub for applied artificial intelligence and data-driven platforms regionally, powered by top engineering talent and global software standards.\"",
+    "mission_point_1": "Custom-engineered intelligent decision-support systems",
+    "mission_point_2": "Enterprise-grade data security and privacy compliance",
+    "values_badge": "Our Core Values",
+    "values_title": "Principles That Guide Our Work",
+    "team_title": "Our Engineering Team",
+    "team_alt_fallback": "Team Member",
+    "team_initial_fallback": "V",
+    "download_resume": "Download Resume",
+    "cta_title": "Excited to Build Something Great Together",
+    "cta_description": "Looking for a dedicated, high-caliber engineering team? Vihan's doors are always open for meaningful collaboration.",
+    "cta_button": "Contact Our Office"
   },
   "team_section": {
     "badge": "Our Team",
@@ -76,16 +149,22 @@
     "title_highlight": "Your Idea",
     "title_end": "",
     "subtitle": "Our team is ready to turn your most complex technical challenges into intelligent solutions.",
+    "cta_call": "Call Our Specialists",
+    "cta_form": "Submit Project Inquiry",
     "form": {
       "name_label": "Full Name",
       "name_placeholder": "Your Name",
       "phone_label": "Phone Number",
       "phone_placeholder": "+98...",
-      "subject_label": "Project Subject",
-      "subject_placeholder": "What area do you need collaboration in?",
+      "subject_label": "Project Subject or Scope",
+      "subject_placeholder": "What would you like to build? (e.g. AI, Web App...)",
       "message_label": "Additional Details",
-      "message_placeholder": "Write a summary of your idea...",
-      "submit_button": "Start Consultation"
+      "message_placeholder": "Share a brief overview of your project goals and requirements...",
+      "submit_button": "Start Consultation",
+      "submitting": "Sending...",
+      "success_title": "Message Received Successfully",
+      "success_description": "Thank you for reaching out. Your inquiry has been logged and our engineering team will contact you shortly.",
+      "send_another": "Send Another Message"
     },
     "info": {
       "email_title": "Our Email",

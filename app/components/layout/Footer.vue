@@ -134,7 +134,7 @@ const localePath = useLocalePath()
             <button
               type="submit"
               class="h-10 w-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center absolute left-1 top-1 transition-transform hover:scale-95 cursor-pointer"
-              aria-label="عضویت در خبرنامه"
+              aria-label="Subscribe"
             >
               <Send class="h-4 w-4" />
             </button>

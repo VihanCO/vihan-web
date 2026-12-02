@@ -60,17 +60,17 @@ const onSubmit = async () => {
         <CheckCircle2 class="w-8 h-8" />
       </div>
       <h3 class="text-xl sm:text-2xl font-black text-foreground">
-        پیام شما با موفقیت دریافت شد
+        {{ $t('contact_section.form.success_title') }}
       </h3>
       <p class="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-        از ارتباط شما سپاسگزاریم. درخواست شما ثبت شده و همکاران فنی ما به زودی با شما تماس خواهند گرفت.
+        {{ $t('contact_section.form.success_description') }}
       </p>
       <Button
         variant="outline"
         class="rounded-full text-xs font-bold mt-4 px-6 cursor-pointer"
         @click="resetForm"
       >
-        ارسال پیام دیگر
+        {{ $t('contact_section.form.send_another') }}
       </Button>
     </div>
 
@@ -79,7 +79,7 @@ const onSubmit = async () => {
       <!-- بنر خطای کلی در صورت بروز خطا در ارسال -->
       <div
         v-if="errorMessage"
-        class="p-4 rounded-2xl bg-destructive/10 border border-destructive/20 text-destructive text-sm flex items-center gap-3 text-right"
+        class="p-4 rounded-2xl bg-destructive/10 border border-destructive/20 text-destructive text-sm flex items-center gap-3 text-start"
       >
         <AlertCircle class="w-5 h-5 shrink-0" />
         <span>{{ errorMessage }}</span>
@@ -87,30 +87,30 @@ const onSubmit = async () => {
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- نام کامل -->
-        <div class="space-y-2 text-right">
-          <label class="text-sm font-black pr-2 text-foreground/80">نام کامل</label>
+        <div class="space-y-2 text-start">
+          <label class="text-sm font-black ps-2 text-foreground/80">{{ $t('contact_section.form.name_label') }}</label>
           <Input
             v-model="form.name"
-            placeholder="نام شما"
+            :placeholder="$t('contact_section.form.name_placeholder')"
             :class="
               cn(
-                'h-14 rounded-2xl bg-background/50 border-border/60 focus:border-primary text-base px-5 text-right',
+                'h-14 rounded-2xl bg-background/50 border-border/60 focus:border-primary text-base px-5 text-start',
                 errors.name ? 'border-destructive focus:border-destructive' : ''
               )
             "
           />
-          <p v-if="errors.name" class="text-xs text-destructive pr-2 font-medium">
+          <p v-if="errors.name" class="text-xs text-destructive ps-2 font-medium">
             {{ errors.name }}
           </p>
         </div>
 
         <!-- شماره موبایل -->
-        <div class="space-y-2 text-right">
-          <label class="text-sm font-black pr-2 text-foreground/80">شماره موبایل</label>
+        <div class="space-y-2 text-start">
+          <label class="text-sm font-black ps-2 text-foreground/80">{{ $t('contact_section.form.phone_label') }}</label>
           <Input
             v-model="form.phone"
             dir="ltr"
-            placeholder="۰۹۱۲..."
+            :placeholder="$t('contact_section.form.phone_placeholder')"
             :class="
               cn(
                 'h-14 rounded-2xl bg-background/50 border-border/60 focus:border-primary text-base px-5 text-left',
@@ -118,15 +118,15 @@ const onSubmit = async () => {
               )
             "
           />
-          <p v-if="errors.phone" class="text-xs text-destructive pr-2 font-medium">
+          <p v-if="errors.phone" class="text-xs text-destructive ps-2 font-medium">
             {{ errors.phone }}
           </p>
         </div>
       </div>
 
       <!-- موضوع پروژه / حوزه همکاری -->
-      <div class="space-y-2 text-right">
-        <label class="text-sm font-black pr-2 text-foreground/80">موضوع پروژه یا حوزه همکاری</label>
+      <div class="space-y-2 text-start">
+        <label class="text-sm font-black ps-2 text-foreground/80">{{ $t('contact_section.form.subject_label') }}</label>
         <div class="flex flex-wrap gap-2 pt-1 mb-2">
           <button
             v-for="sub in contactSubjectOptions"
@@ -145,26 +145,26 @@ const onSubmit = async () => {
         </div>
         <Input
           v-model="form.subject"
-          placeholder="در چه حوزه‌ای نیاز به همکاری دارید؟"
-          class="h-14 rounded-2xl bg-background/50 border-border/60 focus:border-primary text-base px-5 text-right"
+          :placeholder="$t('contact_section.form.subject_placeholder')"
+          class="h-14 rounded-2xl bg-background/50 border-border/60 focus:border-primary text-base px-5 text-start"
         />
       </div>
 
       <!-- توضیحات تکمیلی -->
-      <div class="space-y-2 text-right">
-        <label class="text-sm font-black pr-2 text-foreground/80">توضیحات تکمیلی</label>
+      <div class="space-y-2 text-start">
+        <label class="text-sm font-black ps-2 text-foreground/80">{{ $t('contact_section.form.message_label') }}</label>
         <Textarea
           v-model="form.description"
           rows="5"
-          placeholder="خلاصه‌ای از ایده، اهداف یا چالش فنی خود را بنویسید..."
+          :placeholder="$t('contact_section.form.message_placeholder')"
           :class="
             cn(
-              'rounded-2xl bg-background/50 border-border/60 focus:border-primary p-5 text-base resize-none text-right',
+              'rounded-2xl bg-background/50 border-border/60 focus:border-primary p-5 text-base resize-none text-start',
               errors.description ? 'border-destructive focus:border-destructive' : ''
             )
           "
         />
-        <p v-if="errors.description" class="text-xs text-destructive pr-2 font-medium">
+        <p v-if="errors.description" class="text-xs text-destructive ps-2 font-medium">
           {{ errors.description }}
         </p>
       </div>
@@ -175,7 +175,7 @@ const onSubmit = async () => {
         :disabled="isSubmitting"
         class="w-full h-16 rounded-2xl text-lg font-black gap-3 shadow-xl shadow-primary/25 hover:scale-[1.01] transition-all cursor-pointer"
       >
-        <span>{{ isSubmitting ? 'در حال ثبت...' : 'شروع گفتگو با مشاوران' }}</span>
+        <span>{{ isSubmitting ? $t('contact_section.form.submitting') : $t('contact_section.form.submit_button') }}</span>
         <Send class="w-5 h-5 rtl:rotate-180" />
       </Button>
     </form>

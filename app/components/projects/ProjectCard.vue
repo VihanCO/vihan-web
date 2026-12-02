@@ -89,7 +89,7 @@ const resolveIcon = (name?: string) => {
             variant="default"
             class="w-full rounded-2xl gap-2 font-bold shadow-2xl h-11 px-4 cursor-pointer"
           >
-            <span>مشاهده جزئیات</span>
+            <span>{{ $t('portfolio_section.view_project') }}</span>
             <ExternalLink class="w-4 h-4" />
           </Button>
         </a>
@@ -99,7 +99,7 @@ const resolveIcon = (name?: string) => {
           class="w-full rounded-2xl gap-2 font-bold shadow-2xl h-11 px-4 cursor-pointer"
           @click="emit('select', props.project)"
         >
-          <span>مشاهده جزئیات</span>
+          <span>{{ $t('portfolio_section.view_project') }}</span>
           <ExternalLink class="w-4 h-4" />
         </Button>
       </div>

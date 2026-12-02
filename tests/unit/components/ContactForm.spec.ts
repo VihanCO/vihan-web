@@ -24,7 +24,7 @@ describe('ContactForm Component', () => {
     expect(subjectPills.length).toBeGreaterThan(0)
 
     await subjectPills[0].trigger('click')
-    const subjectInput = wrapper.find('input[placeholder="در چه حوزه‌ای نیاز به همکاری دارید؟"]')
+    const subjectInput = wrapper.find('input[placeholder^="در چه حوزه‌ای نیاز به همکاری دارید؟"]')
     expect((subjectInput.element as HTMLInputElement).value).toBe('هوش مصنوعی و یادگیری ماشین')
   })
 

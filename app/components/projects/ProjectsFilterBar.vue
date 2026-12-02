@@ -86,20 +86,19 @@ const handleReset = () => {
           <input
             :value="props.searchQuery"
             type="text"
-            dir="rtl"
-            placeholder="جستجو در پروژه‌ها، تگ‌ها..."
-            class="w-full h-12 rounded-2xl bg-secondary/40 border border-border/60 text-foreground placeholder:text-muted-foreground/60 pr-11 pl-4 text-sm text-right focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            :placeholder="$t('portfolio_section.search_placeholder')"
+            class="w-full h-12 rounded-2xl bg-secondary/40 border border-border/60 text-foreground placeholder:text-muted-foreground/60 ps-11 pe-4 text-sm text-start focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
             @input="handleInput"
           />
           <Search
-            class="w-4 h-4 text-muted-foreground pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+            class="w-4 h-4 text-muted-foreground pointer-events-none absolute start-4 top-1/2 -translate-y-1/2"
           />
         </div>
 
         <button
           v-if="props.searchQuery || props.activeCategory !== 'all'"
           type="button"
-          title="بازنشانی فیلترها"
+          :title="$t('portfolio_section.reset_filters')"
           class="h-12 w-12 shrink-0 rounded-2xl border border-border/60 bg-secondary/40 hover:bg-secondary text-muted-foreground hover:text-foreground flex items-center justify-center transition-all cursor-pointer"
           @click="handleReset"
         >

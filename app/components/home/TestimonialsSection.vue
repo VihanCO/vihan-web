@@ -24,17 +24,18 @@ const { l, currentLocale, isRTL, onSwiperInit, handlePrev, handleNext } = useRtl
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
       <!-- هدر سکشن با تیتر و دکمه‌های کنترل -->
       <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-14 gap-6">
-        <div class="space-y-4 text-right">
+        <div class="space-y-4 text-start">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
             <MessageSquareHeart class="h-3.5 w-3.5" />
-            <span>صدای همراهان و کارفرمایان</span>
+            <span>{{ $t('testimonials_section.badge') }}</span>
           </div>
 
           <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight leading-tight">
-            مشتریان درباره ما <span class="text-primary">چه می‌گویند؟</span>
+            {{ $t('testimonials_section.title_start') }}
+            <span class="text-primary">{{ $t('testimonials_section.title_highlight') }}</span>
           </h2>
           <p class="text-muted-foreground text-base max-w-md">
-            بازخورد و تجربه مدیران و سازمان‌هایی که پروژه‌های خود را به تیم فنی ما سپردند.
+            {{ $t('testimonials_section.description') }}
           </p>
         </div>
 

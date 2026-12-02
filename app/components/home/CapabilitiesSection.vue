@@ -10,7 +10,9 @@ import {
 } from '@lucide/vue'
 
 import { capabilities } from '~/data/capabilities'
+import { useLocalized } from '~/composables/useLocalized'
 
+const { l } = useLocalized()
 const localePath = useLocalePath()
 
 const iconMap = {
@@ -35,18 +37,18 @@ const iconMap = {
           <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 w-fit">
             <Sparkle class="h-3.5 w-3.5 text-primary fill-primary" />
             <span class="text-primary font-bold text-xs uppercase tracking-widest">
-              Our Capabilities
+              {{ $t('capabilities_section.badge') }}
             </span>
           </div>
 
           <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground leading-tight">
-            راهکارهایی برای <br />
-            <span class="text-primary">دنیای فردا</span>
+            {{ $t('capabilities_section.title_start') }} <br />
+            <span class="text-primary">{{ $t('capabilities_section.title_highlight') }}</span>
           </h2>
         </div>
 
         <p class="text-muted-foreground max-w-md text-base md:text-lg leading-relaxed font-medium">
-          ما با بهره‌گیری از دانش روز دنیا در حوزه IT و AI، خدماتی ارائه می‌دهیم که کسب‌وکار شما را در لبه تکنولوژی نگه می‌دارد.
+          {{ $t('capabilities_section.description') }}
         </p>
       </div>
 
@@ -78,18 +80,18 @@ const iconMap = {
 
             <!-- عنوان و توضیح -->
             <h3 class="font-black text-2xl mb-4 group-hover:text-primary transition-colors">
-              {{ item.title }}
+              {{ l(item.title) }}
             </h3>
 
             <p class="text-muted-foreground leading-relaxed text-sm md:text-base mb-8 grow">
-              {{ item.description }}
+              {{ l(item.description) }}
             </p>
 
             <!-- لینک و دکمه کاوش سرویس -->
             <NuxtLink :to="localePath('/services')" class="mt-auto">
               <div class="flex items-center justify-between cursor-pointer border-t border-border/50 pt-6 group/link">
                 <span class="text-sm font-bold text-foreground/75 group-hover:text-primary transition-colors">
-                  کاوش سرویس
+                  {{ $t('capabilities_section.explore') }}
                 </span>
                 <div
                   class="p-2.5 rounded-full bg-secondary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300"

@@ -23,22 +23,24 @@ const {
 </script>
 
 <template>
-  <div class="w-full pb-32 overflow-x-hidden" dir="rtl">
+  <div class="w-full pb-32 overflow-x-hidden">
     <!-- بخش معرفی و تیتر -->
     <header class="relative pt-24 md:pt-32 pb-16 border-b border-border/40 text-center">
       <div class="absolute inset-0 bg-primary/5 -z-10 pointer-events-none"></div>
       <div class="max-w-7xl mx-auto px-6 space-y-4">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
           <Sparkles class="h-3.5 w-3.5" />
-          <span>پروژه‌ها و دستاوردها</span>
+          <span>{{ $t('projects_page.badge') }}</span>
         </div>
 
         <h1 class="text-4xl md:text-6xl font-black tracking-tight text-foreground">
-          ویترین <span class="text-primary">خلاقیت</span> و تخصص
+          {{ $t('projects_page.title_start') }}
+          <span class="text-primary">{{ $t('projects_page.title_highlight') }}</span>
+          {{ $t('projects_page.title_end') }}
         </h1>
 
         <p class="text-muted-foreground text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
-          مجموعه‌ای از پروژه‌های شاخص ما در حوزه‌های هوش مصنوعی، توسعه سامانه‌های مدرن تحت وب و اپلیکیشن‌های پیشرفته.
+          {{ $t('projects_page.description') }}
         </p>
       </div>
     </header>

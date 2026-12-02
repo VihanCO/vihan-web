@@ -63,7 +63,7 @@ const iconMap: Record<string, any> = {
 
           <div class="pt-6 border-t border-border/50 mb-8 space-y-4">
             <h3 class="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-              توانمندی‌ها و استانداردهای این حوزه:
+              {{ $t('services_page.features_heading') }}
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div
@@ -80,7 +80,7 @@ const iconMap: Record<string, any> = {
 
         <div class="pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4 mt-auto">
           <span class="text-xs text-muted-foreground font-medium">
-            دارای پروتکل‌های امنیتی و گارانتی تحویل
+            {{ $t('services_page.guarantee') }}
           </span>
 
           <NuxtLink :to="localePath('/contact-us')" class="w-full sm:w-auto">
@@ -88,8 +88,8 @@ const iconMap: Record<string, any> = {
               type="button"
               class="w-full sm:w-auto h-11 px-6 rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer group/btn"
             >
-              <span>درخواست مشاوره این سرویس</span>
-              <ArrowLeft class="h-4 w-4 rtl:group-hover/btn:-translate-x-1 ltr:group-hover/btn:translate-x-1 transition-transform" />
+              <span>{{ $t('services_page.request_service') }}</span>
+              <ArrowLeft class="h-4 w-4 rtl:group-hover/btn:-translate-x-1 ltr:rotate-180 ltr:group-hover/btn:translate-x-1 transition-transform" />
             </button>
           </NuxtLink>
         </div>

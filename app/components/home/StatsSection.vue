@@ -8,6 +8,7 @@ import {
 } from '@lucide/vue'
 import { siteConfig } from '~/data/site-config'
 
+const { locale } = useI18n()
 const localePath = useLocalePath()
 </script>
 
@@ -26,13 +27,22 @@ const localePath = useLocalePath()
           <div class="flex items-center justify-center gap-4">
             <div class="h-px w-8 md:w-16 bg-gradient-to-l from-transparent to-primary/50 hidden sm:block"></div>
             <h2 class="font-black text-3xl md:text-5xl lg:text-6xl text-foreground tracking-tight">
-              ما مسیر هوشمندسازی را می‌شناسیم
+              {{ $t('stats_section.title') }}
             </h2>
             <div class="h-px w-8 md:w-16 bg-gradient-to-r from-transparent to-primary/50 hidden sm:block"></div>
           </div>
 
           <p class="font-medium text-muted-foreground leading-relaxed text-base md:text-xl max-w-3xl">
-            تیم ما در شرکت <span class="text-primary font-bold">{{ siteConfig.legalName.fa }}</span> با ترکیب دانش به‌روز نرم‌افزار و الگوریتم‌های هوش مصنوعی، فراتر از یک مجری عمل می‌کند؛ ما <span class="text-primary font-bold">شریک تکنولوژی</span> شما برای ورود به دنیای مدرن هستیم.
+            <i18n-t keypath="stats_section.description" tag="span">
+              <template #company>
+                <span class="text-primary font-bold">
+                  {{ locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en }}
+                </span>
+              </template>
+              <template #partner>
+                <span class="text-primary font-bold">{{ $t('stats_section.partner') }}</span>
+              </template>
+            </i18n-t>
           </p>
         </div>
 
@@ -51,7 +61,7 @@ const localePath = useLocalePath()
               {{ siteConfig.stats.specialists }}
             </span>
             <p class="text-muted-foreground font-bold mt-2 text-sm md:text-base">
-              متخصص هسته مرکزی
+              {{ $t('stats_section.specialists_label') }}
             </p>
           </div>
 
@@ -68,7 +78,7 @@ const localePath = useLocalePath()
               {{ siteConfig.stats.projects }}
             </span>
             <p class="text-primary font-black mt-2 text-sm md:text-base">
-              پلتفرم و سامانه توسعه‌یافته
+              {{ $t('stats_section.projects_label') }}
             </p>
           </div>
 
@@ -85,7 +95,7 @@ const localePath = useLocalePath()
               {{ siteConfig.stats.technologies }}
             </span>
             <p class="text-muted-foreground font-bold mt-2 text-sm md:text-base">
-              تکنولوژی و فریم‌ورک مدرن
+              {{ $t('stats_section.technologies_label') }}
             </p>
           </div>
         </div>
@@ -97,8 +107,8 @@ const localePath = useLocalePath()
               type="button"
               class="h-14 md:h-16 px-10 md:px-12 rounded-full bg-primary text-primary-foreground font-black text-base md:text-lg flex items-center justify-center gap-3 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer group"
             >
-              <span>درباره تیم ما بیشتر بدانید</span>
-              <ArrowLeft class="h-5 w-5 group-hover:-translate-x-1.5 transition-transform" />
+              <span>{{ $t('stats_section.cta') }}</span>
+              <ArrowLeft class="h-5 w-5 rtl:group-hover:-translate-x-1.5 ltr:rotate-180 ltr:group-hover:translate-x-1.5 transition-transform" />
             </button>
           </NuxtLink>
         </div>

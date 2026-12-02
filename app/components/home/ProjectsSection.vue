@@ -136,7 +136,7 @@ const localePath = useLocalePath()
                   :to="localePath('/projects')"
                   class="flex items-center gap-2 text-primary font-bold text-sm hover:opacity-80 transition-opacity cursor-pointer group/link"
                 >
-                  <span>بررسی جزئیات فنی</span>
+                  <span>{{ $t('portfolio_section.view_details') }}</span>
                   <div class="w-8 h-8 rounded-full border border-primary/30 flex items-center justify-center group-hover/link:bg-primary group-hover/link:text-white transition-all">
                     <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
                   </div>

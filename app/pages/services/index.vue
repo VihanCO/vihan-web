@@ -21,16 +21,16 @@ const localePath = useLocalePath()
     <section class="max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-6">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
         <Sparkles class="h-3.5 w-3.5" />
-        <span>خدمات و حوزه‌های تخصصی</span>
+        <span>{{ $t('services_page.badge') }}</span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight max-w-4xl mx-auto leading-tight">
-        راهکارهای مهندسی نرم‌افزار و <br class="hidden sm:block" />
-        <span class="text-primary">هوشمندسازی مقیاس‌پذیر</span>
+        {{ $t('services_page.title_start') }} <br class="hidden sm:block" />
+        <span class="text-primary">{{ $t('services_page.title_highlight') }}</span>
       </h1>
 
       <p class="text-muted-foreground text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-        از توسعه پلتفرم‌های ابری و سازمانی تا طراحی و استقرار مدل‌های یادگیری عمیق، همراه شما برای تحول دیجیتال پایدار هستیم.
+        {{ $t('services_page.description') }}
       </p>
     </section>
 
@@ -44,10 +44,10 @@ const localePath = useLocalePath()
           <ShieldCheck class="h-8 w-8" />
         </div>
         <h2 class="text-3xl sm:text-4xl font-black text-foreground">
-          پروژه اختصاصی در ذهن دارید؟
+          {{ $t('services_page.cta_title') }}
         </h2>
         <p class="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">
-          با کارشناسان فنی ما تماس بگیرید یا پیام بگذارید تا پس از بررسی دقیق نیازمندی‌ها، داکیومنت فنی و برآورد زمان‌بندی را دریافت کنید.
+          {{ $t('services_page.cta_description') }}
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
@@ -57,7 +57,7 @@ const localePath = useLocalePath()
               class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
             >
               <PhoneCall class="h-4 w-4" />
-              <span>تماس مستقیم فوری</span>
+              <span>{{ $t('services_page.cta_call') }}</span>
             </button>
           </a>
 
@@ -66,7 +66,7 @@ const localePath = useLocalePath()
               type="button"
               class="h-13 px-8 rounded-full border border-border bg-card/60 hover:bg-secondary text-foreground font-bold text-sm flex items-center gap-2 transition-all cursor-pointer"
             >
-              <span>تکمیل فرم درخواست پروژه</span>
+              <span>{{ $t('services_page.cta_form') }}</span>
               <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
             </button>
           </NuxtLink>

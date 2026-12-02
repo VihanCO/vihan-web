@@ -1,8 +1,10 @@
 // app/data/capabilities.ts
+import type { LocalizedString } from '~/types'
+
 export interface CapabilityItem {
   id: string
-  title: string
-  description: string
+  title: LocalizedString
+  description: LocalizedString
   iconName: 'ChartColumn' | 'BrainCircuit' | 'Cpu' | 'DatabaseZap'
   glazeCard: string
   glazeHover: string
@@ -12,8 +14,14 @@ export interface CapabilityItem {
 export const capabilities: CapabilityItem[] = [
   {
     id: 'business-analysis',
-    title: 'آنالیز کسب‌وکار',
-    description: 'تحلیل دقیق داده‌های تجاری برای شناسایی نقاط رشد و بهینه‌سازی استراتژی‌های فروش با هوش مصنوعی.',
+    title: {
+      fa: 'آنالیز کسب‌وکار',
+      en: 'Business Intelligence',
+    },
+    description: {
+      fa: 'تحلیل دقیق داده‌های تجاری برای شناسایی نقاط رشد و بهینه‌سازی استراتژی‌های فروش با هوش مصنوعی.',
+      en: 'Actionable commercial analytics to uncover growth opportunities and optimize revenue strategies with AI.',
+    },
     iconName: 'ChartColumn',
     glazeCard:
       'from-cyan-500/[0.07] via-card/80 to-blue-500/[0.09] dark:from-cyan-500/[0.12] dark:via-card/60 dark:to-blue-500/[0.14] border-cyan-500/20 hover:border-cyan-500/45',
@@ -23,8 +31,14 @@ export const capabilities: CapabilityItem[] = [
   },
   {
     id: 'modern-ai',
-    title: 'هوشمندسازی نوین',
-    description: 'پیاده‌سازی مدل‌های یادگیری ماشین برای خودکارسازی تصمیمات پیچیده و افزایش دقت عملیاتی.',
+    title: {
+      fa: 'هوشمندسازی نوین',
+      en: 'Applied Machine Learning',
+    },
+    description: {
+      fa: 'پیاده‌سازی مدل‌های یادگیری ماشین برای خودکارسازی تصمیمات پیچیده و افزایش دقت عملیاتی.',
+      en: 'Custom machine learning models engineered to automate complex decisions and boost operational precision.',
+    },
     iconName: 'BrainCircuit',
     glazeCard:
       'from-teal-500/[0.07] via-card/80 to-emerald-500/[0.09] dark:from-teal-500/[0.12] dark:via-card/60 dark:to-emerald-500/[0.14] border-teal-500/20 hover:border-teal-500/45',
@@ -34,8 +48,14 @@ export const capabilities: CapabilityItem[] = [
   },
   {
     id: 'intelligent-automation',
-    title: 'اتوماسیون هوشمند',
-    description: 'حذف کارهای تکراری و خسته‌کننده با استفاده از ربات‌های نرم‌افزاری و الگوریتم‌های هوشمند.',
+    title: {
+      fa: 'اتوماسیون هوشمند',
+      en: 'Intelligent Automation',
+    },
+    description: {
+      fa: 'حذف کارهای تکراری و خسته‌کننده با استفاده از ربات‌های نرم‌افزاری و الگوریتم‌های هوشمند.',
+      en: 'Eliminate repetitive manual workflows with resilient software agents and smart orchestration.',
+    },
     iconName: 'Cpu',
     glazeCard:
       'from-sky-500/[0.07] via-card/80 to-indigo-500/[0.09] dark:from-sky-500/[0.12] dark:via-card/60 dark:to-indigo-500/[0.14] border-sky-500/20 hover:border-sky-500/45',
@@ -45,8 +65,14 @@ export const capabilities: CapabilityItem[] = [
   },
   {
     id: 'big-data',
-    title: 'تحلیل داده‌های حجیم',
-    description: 'پردازش و استخراج بینش‌های ارزشمند از کلان‌داده‌ها (Big Data) برای پیش‌بینی دقیق بازار.',
+    title: {
+      fa: 'تحلیل داده‌های حجیم',
+      en: 'Big Data Engineering',
+    },
+    description: {
+      fa: 'پردازش و استخراج بینش‌های ارزشمند از کلان‌داده‌ها (Big Data) برای پیش‌بینی دقیق بازار.',
+      en: 'High-throughput data pipelines and predictive modeling to turn massive datasets into market clarity.',
+    },
     iconName: 'DatabaseZap',
     glazeCard:
       'from-emerald-500/[0.07] via-card/80 to-cyan-500/[0.09] dark:from-emerald-500/[0.12] dark:via-card/60 dark:to-cyan-500/[0.14] border-emerald-500/20 hover:border-emerald-500/45',

@@ -162,8 +162,8 @@ const iconMap: Record<string, any> = {
       <!-- لینک فوتر سکشن -->
       <div class="mt-4 text-center">
         <NuxtLink :to="localePath('/services')" class="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline group">
-          <span>مشاهده تمامی خدمات و جزییات فنی</span>
-          <ArrowLeft class="h-4 w-4 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-transform" />
+          <span>{{ $t('services_section.view_all') }}</span>
+          <ArrowLeft class="h-4 w-4 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 ltr:rotate-180 transition-transform" />
         </NuxtLink>
       </div>
     </div>

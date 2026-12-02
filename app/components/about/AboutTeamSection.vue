@@ -12,11 +12,11 @@ const { l } = useLocalized()
 
 <template>
   <section class="max-w-7xl mx-auto px-6 lg:px-8 w-full py-6">
-    <div class="flex items-center justify-end gap-3 mb-12 pr-4 border-r-4 border-primary">
-      <h2 class="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
-        تیم متخصص ما
-      </h2>
+    <div class="flex items-center justify-start gap-3 mb-12 ps-4 border-s-4 border-primary">
       <Users class="h-7 w-7 text-primary" />
+      <h2 class="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+        {{ $t('about_page.team_title') }}
+      </h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -30,11 +30,11 @@ const { l } = useLocalized()
             <AvatarImage
               v-if="member?.avatar && member.avatar.trim() !== ''"
               :src="member.avatar"
-              :alt="member?.name ? l(member.name) : 'عضو تیم'"
+              :alt="member?.name ? l(member.name) : $t('about_page.team_alt_fallback')"
               class="aspect-square size-full object-cover"
             />
             <AvatarFallback class="bg-muted flex size-full items-center justify-center rounded-full text-2xl font-bold">
-              {{ member?.name && l(member.name) ? l(member.name).trim().charAt(0) : 'و' }}
+              {{ member?.name && l(member.name) ? l(member.name).trim().charAt(0) : $t('about_page.team_initial_fallback') }}
             </AvatarFallback>
           </Avatar>
 
@@ -103,14 +103,14 @@ const { l } = useLocalized()
               class="inline-flex items-center justify-center text-xs font-medium border bg-background shadow-xs dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-8 px-3 mr-2 gap-2 rounded-full border-primary/20 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300"
             >
               <FileDown class="w-4 h-4" />
-              <span>دریافت رزومه</span>
+              <span>{{ $t('about_page.download_resume') }}</span>
             </a>
             <span
               v-else
-              class="inline-flex items-center justify-center text-xs font-medium border bg-background/50 text-muted-foreground/50 h-8 px-3 mr-2 gap-2 rounded-full border-border/40 cursor-not-allowed"
+              class="inline-flex items-center justify-center text-xs font-medium border bg-background/50 text-muted-foreground/50 h-8 px-3 ms-2 gap-2 rounded-full border-border/40 cursor-not-allowed"
             >
               <FileDown class="w-4 h-4 opacity-50" />
-              <span>دریافت رزومه</span>
+              <span>{{ $t('about_page.download_resume') }}</span>
             </span>
           </div>
         </CardContent>

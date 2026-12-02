@@ -79,10 +79,10 @@ const emit = defineEmits<{
       </div>
       <div class="space-y-2 max-w-md">
         <h3 class="text-xl font-black text-foreground">
-          هیچ پروژه‌ای یافت نشد
+          {{ $t('portfolio_section.empty_title') }}
         </h3>
         <p class="text-sm text-muted-foreground leading-relaxed">
-          با عبارت جستجو یا دسته‌بندی انتخاب‌شده پروژه‌ای پیدا نشد. لطفاً فیلترها را تغییر دهید.
+          {{ $t('portfolio_section.empty_description') }}
         </p>
       </div>
       <Button
@@ -91,7 +91,7 @@ const emit = defineEmits<{
         @click="emit('reset')"
       >
         <RotateCcw class="w-4 h-4" />
-        <span>بازنشانی فیلترها</span>
+        <span>{{ $t('portfolio_section.reset_filters') }}</span>
       </Button>
     </div>
   </div>
