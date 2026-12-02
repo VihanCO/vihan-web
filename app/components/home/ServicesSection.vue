@@ -107,31 +107,31 @@ const iconMap: Record<string, any> = {
           class="h-auto!"
         >
           <div
-            class="h-full group relative p-8 md:p-10 rounded-[2.5rem] bg-card/50 backdrop-blur-md border border-border/60 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden flex flex-col justify-between"
-            :class="getServiceColorClasses(service?.color || 'blue').glow"
+            class="h-full group relative p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br backdrop-blur-xl border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.65),0_12px_32px_-15px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-15px_rgba(0,0,0,0.45)] transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden flex flex-col justify-between"
+            :class="[
+              getServiceColorClasses(service?.color || 'blue').glazeCard,
+              getServiceColorClasses(service?.color || 'blue').glow,
+            ]"
           >
             <!-- هاله محو داخلی کارت هنگام هاور -->
             <div
-              class="absolute -top-12 -left-12 w-40 h-40 opacity-0 group-hover:opacity-30 blur-[60px] rounded-full transition-opacity duration-700 pointer-events-none"
-              :class="getServiceColorClasses(service?.color || 'blue').bg"
+              class="absolute -top-16 -start-16 w-56 h-56 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+              :class="getServiceColorClasses(service?.color || 'blue').glazeRadial"
             ></div>
 
             <div class="relative z-10 flex flex-col h-full">
-              <!-- ردیف آیکون و بج سرویس -->
-              <div class="flex items-start justify-between mb-8">
+              <!-- آیکون لعابی سرویس -->
+              <div class="mb-7">
                 <div
-                  class="w-16 h-16 rounded-3xl flex items-center justify-center text-white shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
-                  :class="getServiceColorClasses(service?.color || 'blue').bg"
+                  class="w-16 h-16 rounded-2xl border flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-lg"
+                  :class="getServiceColorClasses(service?.color || 'blue').glazeIcon"
                 >
                   <component :is="iconMap[service?.icon || 'Cpu'] || Cpu" class="h-8 w-8" />
                 </div>
-                <span class="px-3.5 py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-black tracking-widest uppercase">
-                  Service {{ service?.serviceNumber || '01' }}
-                </span>
               </div>
 
               <!-- عنوان و متن سرویس -->
-              <h3 class="text-2xl font-black mb-4 group-hover:text-primary transition-colors duration-300">
+              <h3 class="text-2xl font-black mb-4 min-h-[3.75rem] line-clamp-2 group-hover:text-primary transition-colors duration-300">
                 {{ service?.title ? l(service.title) : '' }}
               </h3>
               <p class="text-muted-foreground text-sm leading-relaxed mb-8 grow">

@@ -79,7 +79,7 @@ const iconMap = {
             </div>
 
             <!-- عنوان و توضیح -->
-            <h3 class="font-black text-2xl mb-4 group-hover:text-primary transition-colors">
+            <h3 class="font-black text-xl xl:text-2xl min-h-[3.5rem] mb-4 group-hover:text-primary transition-colors">
               {{ l(item.title) }}
             </h3>
 
@@ -90,7 +90,7 @@ const iconMap = {
             <!-- لینک و دکمه کاوش سرویس -->
             <NuxtLink :to="localePath('/services')" class="mt-auto">
               <div class="flex items-center justify-between cursor-pointer border-t border-border/50 pt-6 group/link">
-                <span class="text-sm font-bold text-foreground/75 group-hover:text-primary transition-colors">
+                <span class="text-sm font-bold whitespace-nowrap text-foreground/75 group-hover:text-primary transition-colors">
                   {{ $t('capabilities_section.explore') }}
                 </span>
                 <div

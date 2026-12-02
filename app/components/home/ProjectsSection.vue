@@ -117,7 +117,7 @@ const localePath = useLocalePath()
             <div class="p-8 md:p-10 flex flex-col grow justify-between">
               <div>
                 <div class="flex justify-between items-start mb-4 gap-4">
-                  <h3 class="text-xl md:text-2xl font-black text-foreground group-hover:text-primary transition-colors">
+                  <h3 class="text-xl md:text-2xl font-black text-foreground min-h-[3.5rem] line-clamp-2 group-hover:text-primary transition-colors">
                     {{ project?.title ? l(project.title) : '' }}
                   </h3>
                   <div class="p-3 bg-secondary rounded-2xl group-hover:bg-primary/10 group-hover:rotate-12 transition-all shrink-0">

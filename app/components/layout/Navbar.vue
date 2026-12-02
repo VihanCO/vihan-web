@@ -137,7 +137,7 @@ watch(isDesktop, (val) => {
                 :to="resolveLocalePath(item.to)"
                 :aria-current="isActive(item) ? 'page' : undefined"
                 :class="[
-                  'h-10 px-3.5 xl:px-4 rounded-full flex items-center text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'h-10 px-3.5 xl:px-4 rounded-full flex items-center text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive(item)
                     ? 'bg-primary/10 text-primary font-medium'
                     : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground font-medium',
@@ -158,7 +158,7 @@ watch(isDesktop, (val) => {
           <ThemeToggle />
           <Button
             as-child
-            class="rounded-full h-10 px-5 font-semibold shadow-lg shadow-primary/25 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+            class="rounded-full h-10 px-5 font-semibold whitespace-nowrap shadow-lg shadow-primary/25 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
           >
             <NuxtLink :to="resolveLocalePath(consultationPath)">
               {{ $t('nav.consultation') }}
