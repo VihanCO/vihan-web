@@ -260,7 +260,7 @@
       "s3_title": "3. Data Security",
       "s3_body": "All traffic on vihandata.ir is encrypted over HTTPS, and access to submitted inquiries is restricted to authorized engineering and project leads at Vihan.",
       "s4_title": "4. Your Rights & Contact",
-      "s4_body": "You may request modification or deletion of your submitted contact details at any time by emailing info@vihandata.ir or calling 08337220153."
+      "s4_body": "You may request modification or deletion of your submitted contact details at any time by emailing {email} or calling {phone}."
     }
   }
 }

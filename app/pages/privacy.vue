@@ -1,6 +1,7 @@
 <!-- app/pages/privacy.vue -->
 <script setup lang="ts">
 import { ShieldCheck, ArrowLeft } from '@lucide/vue'
+import { siteConfig } from '~/data/site-config'
 import { usePageSeo } from '~/composables/usePageSeo'
 
 usePageSeo({
@@ -50,7 +51,7 @@ const sections = [
           {{ $t(item.titleKey) }}
         </h2>
         <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
-          {{ $t(item.bodyKey) }}
+          {{ $t(item.bodyKey, { email: siteConfig.contact.email, phone: siteConfig.contact.phone }) }}
         </p>
       </section>
     </div>
