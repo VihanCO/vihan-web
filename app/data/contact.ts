@@ -52,8 +52,8 @@ export const contactOffice: ContactOffice = {
     en: 'Headquarters',
   },
   address: {
-    fa: 'کرمانشاه',
-    en: 'Kermanshah, Iran',
+    fa: 'کرمانشاه، شهرک ژاندارمری، دانشگاه آزاد اسلامی کرمانشاه (واحد فناور)',
+    en: 'Tech Unit, Islamic Azad University of Kermanshah, Shahrak-e Zhandarmeri, Kermanshah, Iran',
   },
   socials: {
     linkedin: 'https://linkedin.com/company/vihan-tech',

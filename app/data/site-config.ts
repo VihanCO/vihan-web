@@ -19,8 +19,8 @@ export const siteConfig = {
     rawMobile: '+989223649782',
     email: 'info@vihandata.ir',
     address: {
-      fa: 'کرمانشاه',
-      en: 'Kermanshah, Iran',
+      fa: 'کرمانشاه، شهرک ژاندارمری، دانشگاه آزاد اسلامی کرمانشاه (واحد فناور)',
+      en: 'Tech Unit, Islamic Azad University of Kermanshah, Shahrak-e Zhandarmeri, Kermanshah, Iran',
     },
     workingHours: {
       fa: 'شنبه تا چهارشنبه ۹ تا ۱۸',

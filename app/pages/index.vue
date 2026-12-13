@@ -9,7 +9,7 @@ import { usePageSeo } from '~/composables/usePageSeo'
 
 const ProjectsSection = defineAsyncComponent(() => import('~/components/home/ProjectsSection.vue'))
 const StatsSection = defineAsyncComponent(() => import('~/components/home/StatsSection.vue'))
-const TestimonialsSection = defineAsyncComponent(() => import('~/components/home/TestimonialsSection.vue'))
+// const TestimonialsSection = defineAsyncComponent(() => import('~/components/home/TestimonialsSection.vue'))
 const CtaSection = defineAsyncComponent(() => import('~/components/home/CtaSection.vue'))
 
 usePageSeo({
@@ -34,9 +34,9 @@ usePageSeo({
     <ScrollReveal :delay="60" class="cv-auto">
       <StatsSection />
     </ScrollReveal>
-    <ScrollReveal :delay="60" class="cv-auto">
+    <!-- <ScrollReveal :delay="60" class="cv-auto">
       <TestimonialsSection />
-    </ScrollReveal>
+    </ScrollReveal> -->
     <ScrollReveal :delay="60" class="cv-auto">
       <CtaSection />
     </ScrollReveal>
