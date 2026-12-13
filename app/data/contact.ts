@@ -26,8 +26,8 @@ export const contactChannels: ContactChannel[] = [
       fa: 'شماره تماس',
       en: 'Phone Number',
     },
-    value: '۰۸۳-۳۸۲۵۰۰۰۰',
-    href: 'tel:+988338250000',
+    value: '08337220153',
+    href: 'tel:+988337220153',
     icon: 'Phone',
     colorClass: 'bg-emerald-500/10 text-emerald-500',
     isLtr: true,
@@ -52,8 +52,8 @@ export const contactOffice: ContactOffice = {
     en: 'Headquarters',
   },
   address: {
-    fa: 'کرمانشاه، پارک علم و فناوری زاگرس، مرکز رشد فناوری اطلاعات، برج فناوری',
-    en: 'Zagros Science & Technology Park, IT Incubator Center, Tech Tower, Kermanshah',
+    fa: 'کرمانشاه',
+    en: 'Kermanshah, Iran',
   },
   socials: {
     linkedin: 'https://linkedin.com/company/vihan-tech',

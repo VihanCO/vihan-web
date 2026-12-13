@@ -11,6 +11,8 @@ const ROUTES = [
   { path: '/projects', changefreq: 'weekly', priority: '0.8' },
   { path: '/about-us', changefreq: 'monthly', priority: '0.7' },
   { path: '/contact-us', changefreq: 'monthly', priority: '0.8' },
+  { path: '/terms', changefreq: 'yearly', priority: '0.3' },
+  { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
 ]
 
 export default defineEventHandler((event) => {

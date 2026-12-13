@@ -10,10 +10,10 @@ describe('ContactChannels Component', () => {
     expect(wrapper.text()).toContain('ایمیل ما')
     expect(wrapper.text()).toContain('info@vihandata.ir')
     expect(wrapper.text()).toContain('شماره تماس')
-    expect(wrapper.text()).toContain('۰۸۳-۳۸۲۵۰۰۰۰')
+    expect(wrapper.text()).toContain('08337220153')
     expect(wrapper.text()).toContain('ساعات کاری')
     expect(wrapper.text()).toContain('دفتر مرکزی')
-    expect(wrapper.text()).toContain('پارک علم و فناوری زاگرس')
+    expect(wrapper.text()).toContain('کرمانشاه')
   })
 
   it('renders social link anchors with accessibility labels', () => {

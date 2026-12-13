@@ -222,6 +222,45 @@
       "title": "Contact Us & Technical Consultation",
       "description": "Connect with Vihan's engineering leads for a free technical consultation on AI systems, IoT/OT integration, network security, or web apps.",
       "keywords": "contact Vihan, AI consultation, custom software quote, IoT OT consulting, network security audit"
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "description": "Terms of use, intellectual property rights, confidentiality, and service agreements for Vihan Dade Gostar Zagros Co. (vihandata.ir).",
+      "keywords": "Vihan terms of service, legal policy, software agreement, NDA"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How Vihan Dade Gostar Zagros Co. (vihandata.ir) collects, protects, and handles contact inquiries and client project data.",
+      "keywords": "Vihan privacy policy, data protection, user data security"
+    }
+  },
+  "legal": {
+    "updated": "Last updated: December 2026",
+    "terms": {
+      "badge": "Legal Framework",
+      "title": "Terms & Conditions",
+      "intro": "By accessing vihandata.ir or submitting a consultation inquiry, you agree to the following terms and conditions set by Vihan Dade Gostar Zagros Co.",
+      "s1_title": "1. Scope of Services & Consultation",
+      "s1_body": "Content published on this website introduces Vihan's engineering capabilities in AI, IoT/OT, network security, and software development. Project execution is governed by a dedicated technical scope and formal contract.",
+      "s2_title": "2. Intellectual Property",
+      "s2_body": "All trademarks, logos, copy, and UI assets on this site belong to Vihan Dade Gostar Zagros Co. Ownership of custom-built source code and deliverables is defined explicitly in each client agreement.",
+      "s3_title": "3. Project Confidentiality (NDA)",
+      "s3_body": "All business ideas, technical documents, datasets, and requirements shared via our contact forms or consultation calls are treated as strictly confidential and never disclosed to third parties.",
+      "s4_title": "4. Support & Service Levels",
+      "s4_body": "Commitments regarding uptime, maintenance, security updates, and technical support after delivery are defined in the project's Service Level Agreement (SLA)."
+    },
+    "privacy": {
+      "badge": "Data Protection",
+      "title": "Privacy Policy",
+      "intro": "Vihan Dade Gostar Zagros Co. is committed to safeguarding the privacy and security of our visitors and clients.",
+      "s1_title": "1. Information We Collect",
+      "s1_body": "We only collect information you voluntarily submit through our contact or consultation forms (such as your name, phone number, project subject, and description) to respond to your inquiry.",
+      "s2_title": "2. How We Use Information",
+      "s2_body": "Your contact details are used solely to communicate regarding technical consultations, proposals, or project follow-ups. We never sell or share your data for third-party marketing.",
+      "s3_title": "3. Data Security",
+      "s3_body": "All traffic on vihandata.ir is encrypted over HTTPS, and access to submitted inquiries is restricted to authorized engineering and project leads at Vihan.",
+      "s4_title": "4. Your Rights & Contact",
+      "s4_body": "You may request modification or deletion of your submitted contact details at any time by emailing info@vihandata.ir or calling 08337220153."
     }
   }
 }

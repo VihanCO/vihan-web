@@ -177,8 +177,8 @@ const localePath = useLocalePath()
       <div class="mt-16 pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
         <p>{{ $t('footer.copyright') }}</p>
         <div class="flex gap-6">
-          <a href="#" class="hover:text-primary transition-colors">{{ $t('footer.terms') }}</a>
-          <a href="#" class="hover:text-primary transition-colors">{{ $t('footer.privacy') }}</a>
+          <NuxtLink :to="localePath('/terms')" class="hover:text-primary transition-colors">{{ $t('footer.terms') }}</NuxtLink>
+          <NuxtLink :to="localePath('/privacy')" class="hover:text-primary transition-colors">{{ $t('footer.privacy') }}</NuxtLink>
         </div>
       </div>
     </div>

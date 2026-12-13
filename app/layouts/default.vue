@@ -36,7 +36,7 @@ const jsonLd = computed(() => {
         address: {
           '@type': 'PostalAddress',
           streetAddress: isFa ? siteConfig.contact.address.fa : siteConfig.contact.address.en,
-          addressLocality: isFa ? 'تهران' : 'Tehran',
+          addressLocality: isFa ? 'کرمانشاه' : 'Kermanshah',
           addressCountry: 'IR',
         },
         sameAs: [

@@ -13,14 +13,14 @@ export const siteConfig = {
     en: 'The Intersection of Human Creativity and AI Power',
   },
   contact: {
-    phone: '۰۲۱-۱۲۳۴۵۶۷۸',
-    rawPhone: '+982112345678',
-    mobile: '۰۹۱۸۵۶۲۱۵۶۷',
-    rawMobile: '+989185621567',
+    phone: '08337220153',
+    rawPhone: '+988337220153',
+    mobile: '09223649782',
+    rawMobile: '+989223649782',
     email: 'info@vihandata.ir',
     address: {
-      fa: 'تهران، خیابان آزادی، ناحیه نوآوری شریف، برج فناوری',
-      en: 'Tech Tower, Sharif Innovation District, Azadi St, Tehran',
+      fa: 'کرمانشاه',
+      en: 'Kermanshah, Iran',
     },
     workingHours: {
       fa: 'شنبه تا چهارشنبه ۹ تا ۱۸',
