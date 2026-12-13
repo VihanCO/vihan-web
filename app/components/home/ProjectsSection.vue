@@ -79,11 +79,17 @@ const localePath = useLocalePath()
           >
             <!-- تصویر پروژه با اورلی و تگ‌ها -->
             <div class="relative aspect-16/10 overflow-hidden">
-              <img
+              <NuxtImg
                 :src="project?.image"
                 :alt="project?.title ? l(project.title) : ''"
+                width="800"
+                height="500"
+                sizes="sm:100vw md:50vw lg:33vw"
+                format="webp"
+                quality="80"
                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 loading="lazy"
+                decoding="async"
               />
 
               <!-- لایه هاور شیشه‌ای روی تصویر -->
@@ -132,15 +138,17 @@ const localePath = useLocalePath()
 
               <!-- بخش فوتر کارت -->
               <div class="flex items-center justify-between pt-6 border-t border-border/50 mt-auto">
-                <NuxtLink
-                  :to="localePath('/projects')"
+                <a
+                  :href="project?.link || 'https://github.com/VihanCO/'"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="flex items-center gap-2 text-primary font-bold text-sm hover:opacity-80 transition-opacity cursor-pointer group/link"
                 >
                   <span>{{ $t('portfolio_section.view_details') }}</span>
                   <div class="w-8 h-8 rounded-full border border-primary/30 flex items-center justify-center group-hover/link:bg-primary group-hover/link:text-white transition-all">
                     <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
                   </div>
-                </NuxtLink>
+                </a>
 
                 <span class="text-xs font-semibold text-muted-foreground/60 uppercase tracking-widest">
                   #{{ project.category }}

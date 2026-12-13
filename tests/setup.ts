@@ -19,3 +19,11 @@ config.global.mocks = {
   ...config.global.mocks,
   $t: (key: string) => resolveKey(fa, key),
 }
+
+config.global.stubs = {
+  ...config.global.stubs,
+  NuxtImg: {
+    inheritAttrs: false,
+    template: '<img v-bind="$attrs" />',
+  },
+}

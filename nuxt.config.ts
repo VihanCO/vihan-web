@@ -41,6 +41,11 @@ export default defineNuxtConfig({
     compressPublicAssets: true,
   },
 
+  image: {
+    format: ['webp', 'avif'],
+    quality: 80,
+  },
+
   shadcn: {
     prefix: '',
     componentDir: '@/components/ui',
