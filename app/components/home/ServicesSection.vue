@@ -10,7 +10,9 @@ import {
   ChevronRight,
   ChevronLeft,
   ArrowLeft,
-  Sparkle
+  Sparkle,
+  Radio,
+  ShieldCheck
 } from '@lucide/vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
@@ -31,6 +33,8 @@ const iconMap: Record<string, any> = {
   Smartphone,
   ChartColumn: BarChart3,
   BarChart3,
+  Radio,
+  ShieldCheck,
 }
 </script>
 
@@ -106,13 +110,17 @@ const iconMap: Record<string, any> = {
           :key="service?.id"
           class="h-auto!"
         >
-          <div
-            class="h-full group relative p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br backdrop-blur-xl border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.65),0_12px_32px_-15px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-15px_rgba(0,0,0,0.45)] transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden flex flex-col justify-between"
-            :class="[
-              getServiceColorClasses(service?.color || 'blue').glazeCard,
-              getServiceColorClasses(service?.color || 'blue').glow,
-            ]"
+          <NuxtLink
+            :to="localePath(`/services/${service?.id}`)"
+            class="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[2.5rem]"
           >
+            <div
+              class="h-full group relative p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br backdrop-blur-xl border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.65),0_12px_32px_-15px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-15px_rgba(0,0,0,0.45)] transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden flex flex-col justify-between"
+              :class="[
+                getServiceColorClasses(service?.color || 'blue').glazeCard,
+                getServiceColorClasses(service?.color || 'blue').glow,
+              ]"
+            >
             <!-- هاله محو داخلی کارت هنگام هاور -->
             <div
               class="absolute -top-16 -start-16 w-56 h-56 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
@@ -156,6 +164,7 @@ const iconMap: Record<string, any> = {
               </div>
             </div>
           </div>
+          </NuxtLink>
         </SwiperSlide>
       </Swiper>
 

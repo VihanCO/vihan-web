@@ -2,6 +2,12 @@
 const ROUTES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/services', changefreq: 'monthly', priority: '0.9' },
+  { path: '/services/ai-ml', changefreq: 'monthly', priority: '0.8' },
+  { path: '/services/web-development', changefreq: 'monthly', priority: '0.8' },
+  { path: '/services/mobile-pwa', changefreq: 'monthly', priority: '0.8' },
+  { path: '/services/data-bi', changefreq: 'monthly', priority: '0.8' },
+  { path: '/services/iot-ot', changefreq: 'monthly', priority: '0.8' },
+  { path: '/services/network-security', changefreq: 'monthly', priority: '0.8' },
   { path: '/projects', changefreq: 'weekly', priority: '0.8' },
   { path: '/about-us', changefreq: 'monthly', priority: '0.7' },
   { path: '/contact-us', changefreq: 'monthly', priority: '0.8' },

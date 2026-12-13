@@ -5,7 +5,7 @@ export interface LocalizedString {
   en: string
 }
 
-export type ProjectCategory = 'all' | 'ai' | 'web' | 'app' | 'mobile' | 'dashboard'
+export type ProjectCategory = 'all' | 'ai' | 'web' | 'app' | 'mobile' | 'dashboard' | 'iot-security'
 
 export interface ProjectCategoryOption {
   id: ProjectCategory
@@ -89,9 +89,13 @@ export interface ServiceItem {
   serviceNumber: string
   title: LocalizedString
   description: LocalizedString
+  detailedDescription: LocalizedString
   icon: string
   color: string
   features: LocalizedString[]
+  deliverables: LocalizedString[]
+  relatedCategories?: ProjectCategory[]
+  relatedProjectIds?: string[]
 }
 
 export interface ProcessStep {

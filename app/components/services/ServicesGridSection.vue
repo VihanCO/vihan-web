@@ -7,6 +7,8 @@ import {
   BarChart3,
   CircleCheck,
   ArrowLeft,
+  Radio,
+  ShieldCheck,
 } from '@lucide/vue'
 import { services } from '~/data/services'
 import { useLocalized } from '~/composables/useLocalized'
@@ -21,6 +23,8 @@ const iconMap: Record<string, any> = {
   Smartphone,
   ChartColumn: BarChart3,
   BarChart3,
+  Radio,
+  ShieldCheck,
 }
 </script>
 
@@ -43,23 +47,28 @@ const iconMap: Record<string, any> = {
         ></div>
 
         <div class="relative z-10">
-          <!-- آیکون لعابی -->
-          <div class="mb-7">
-            <div
-              class="w-16 h-16 rounded-2xl border flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-lg"
-              :class="getServiceColorClasses(service?.color || 'blue').glazeIcon"
-            >
-              <component :is="iconMap[service?.icon || 'Cpu'] || Cpu" class="h-8 w-8" />
+          <NuxtLink
+            :to="localePath(`/services/${service?.id}`)"
+            class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl"
+          >
+            <!-- آیکون لعابی -->
+            <div class="mb-7">
+              <div
+                class="w-16 h-16 rounded-2xl border flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-lg"
+                :class="getServiceColorClasses(service?.color || 'blue').glazeIcon"
+              >
+                <component :is="iconMap[service?.icon || 'Cpu'] || Cpu" class="h-8 w-8" />
+              </div>
             </div>
-          </div>
 
-          <h2 class="text-2xl sm:text-3xl font-black text-foreground mb-4 min-h-[4rem] group-hover:text-primary transition-colors">
-            {{ service?.title ? l(service.title) : '' }}
-          </h2>
+            <h2 class="text-2xl sm:text-3xl font-black text-foreground mb-4 min-h-[4rem] group-hover:text-primary transition-colors">
+              {{ service?.title ? l(service.title) : '' }}
+            </h2>
 
-          <p class="text-muted-foreground text-base leading-relaxed mb-8">
-            {{ service?.description ? l(service.description) : '' }}
-          </p>
+            <p class="text-muted-foreground text-base leading-relaxed mb-8">
+              {{ service?.description ? l(service.description) : '' }}
+            </p>
+          </NuxtLink>
 
           <div class="pt-6 border-t border-border/40 mb-8 space-y-4">
             <h3 class="text-xs font-bold text-muted-foreground uppercase tracking-wider">
@@ -79,16 +88,19 @@ const iconMap: Record<string, any> = {
         </div>
 
         <div class="relative z-10 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 mt-auto">
-          <span class="text-xs text-muted-foreground font-medium">
-            {{ $t('services_page.guarantee') }}
-          </span>
+          <NuxtLink
+            :to="localePath('/contact-us')"
+            class="text-xs text-muted-foreground hover:text-primary font-medium transition-colors"
+          >
+            {{ $t('services_page.request_service') }}
+          </NuxtLink>
 
-          <NuxtLink :to="localePath('/contact-us')" class="w-full sm:w-auto shrink-0">
+          <NuxtLink :to="localePath(`/services/${service?.id}`)" class="w-full sm:w-auto shrink-0">
             <button
               type="button"
               class="w-full sm:w-auto h-11 px-6 rounded-full bg-primary/10 text-primary border border-primary/25 hover:bg-primary hover:text-primary-foreground font-bold text-xs whitespace-nowrap flex items-center justify-center gap-2 transition-all cursor-pointer group/btn"
             >
-              <span>{{ $t('services_page.request_service') }}</span>
+              <span>{{ $t('service_detail.view_details') }}</span>
               <ArrowLeft class="h-4 w-4 rtl:group-hover/btn:-translate-x-1 ltr:rotate-180 ltr:group-hover/btn:translate-x-1 transition-transform" />
             </button>
           </NuxtLink>

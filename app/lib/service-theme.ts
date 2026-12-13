@@ -64,6 +64,32 @@ const SERVICE_COLOR_MAP: Record<string, ServiceColorClasses> = {
       'bg-amber-500/12 text-amber-600 dark:text-amber-400 border-amber-500/25 group-hover:bg-amber-500 group-hover:text-white group-hover:shadow-amber-500/30',
     glazeRadial: 'bg-[radial-gradient(circle,rgba(245,158,11,0.18)_0%,transparent_70%)]',
   },
+  cyan: {
+    bg: 'bg-cyan-500',
+    text: 'text-cyan-500',
+    glow: 'group-hover:shadow-cyan-500/20',
+    hoverGlow: 'hover:shadow-cyan-500/15',
+    border: 'hover:border-cyan-500/45',
+    badge: 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20',
+    glazeCard:
+      'from-cyan-500/[0.06] via-card/85 to-teal-500/[0.08] dark:from-cyan-500/[0.12] dark:via-card/65 dark:to-teal-500/[0.12] border-cyan-500/20 hover:border-cyan-500/45',
+    glazeIcon:
+      'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400 border-cyan-500/25 group-hover:bg-cyan-500 group-hover:text-white group-hover:shadow-cyan-500/30',
+    glazeRadial: 'bg-[radial-gradient(circle,rgba(6,182,212,0.18)_0%,transparent_70%)]',
+  },
+  indigo: {
+    bg: 'bg-indigo-500',
+    text: 'text-indigo-500',
+    glow: 'group-hover:shadow-indigo-500/20',
+    hoverGlow: 'hover:shadow-indigo-500/15',
+    border: 'hover:border-indigo-500/45',
+    badge: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20',
+    glazeCard:
+      'from-indigo-500/[0.06] via-card/85 to-sky-500/[0.08] dark:from-indigo-500/[0.12] dark:via-card/65 dark:to-sky-500/[0.12] border-indigo-500/20 hover:border-indigo-500/45',
+    glazeIcon:
+      'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 border-indigo-500/25 group-hover:bg-indigo-500 group-hover:text-white group-hover:shadow-indigo-500/30',
+    glazeRadial: 'bg-[radial-gradient(circle,rgba(99,102,241,0.18)_0%,transparent_70%)]',
+  },
 }
 
 export function getServiceColorClasses(color: string): ServiceColorClasses {

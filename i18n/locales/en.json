@@ -109,6 +109,20 @@
     "cta_call": "Call Us Directly",
     "cta_form": "Submit Project Inquiry"
   },
+  "service_detail": {
+    "back_to_services": "Back to All Services",
+    "overview_badge": "Service Deep Dive",
+    "capabilities_title": "Key Capabilities & Technologies",
+    "deliverables_title": "What We Deliver",
+    "projects_badge": "Related Case Studies",
+    "projects_title": "Projects Delivered in This Domain",
+    "projects_empty": "New case studies for this domain will be published soon.",
+    "view_all_projects": "View All Projects",
+    "cta_title": "Need a Custom Solution in This Domain?",
+    "cta_description": "Vihan's engineering team is ready to review your requirements, architect the system, and provide a clear roadmap.",
+    "cta_button": "Book Technical Consultation",
+    "view_details": "Explore Service"
+  },
   "projects_page": {
     "badge": "Projects & Case Studies",
     "title_start": "Showcase of",
