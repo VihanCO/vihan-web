@@ -6,7 +6,7 @@ import { siteConfig } from '~/data/site-config'
 
 const { locale } = useI18n()
 const config = useRuntimeConfig()
-const siteUrl = String(config.public.siteUrl || 'https://vihan.tech').replace(/\/+$/, '')
+const siteUrl = String(config.public.siteUrl || 'https://vihandata.ir').replace(/\/+$/, '')
 
 const i18nHead = useLocaleHead({
   dir: true,

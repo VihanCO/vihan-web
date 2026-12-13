@@ -15,7 +15,7 @@ const ROUTES = [
 
 export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event)
-  const baseUrl = String(config.public.siteUrl || 'https://vihan.tech').replace(/\/+$/, '')
+  const baseUrl = String(config.public.siteUrl || 'https://vihandata.ir').replace(/\/+$/, '')
   const lastmod = new Date().toISOString().split('T')[0]
 
   const urls = ROUTES.flatMap((route) => {

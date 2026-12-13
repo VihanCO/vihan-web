@@ -23,7 +23,7 @@ export default defineNuxtConfig({
 
   // تنظیمات پایه دو زبانه
   i18n: {
-    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://vihan.tech',
+    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://vihandata.ir',
     defaultLocale: 'fa',
     locales: [
       { code: 'fa', language: 'fa-IR', name: 'فارسی', dir: 'rtl', file: 'fa.json' },
@@ -33,7 +33,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://vihan.tech',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://vihandata.ir',
     },
   },
 

@@ -65,7 +65,7 @@ const relatedProjects = computed(() => {
 })
 
 // Dynamic SEO for the dedicated service page
-const siteUrl = String(config.public.siteUrl || 'https://vihan.tech').replace(/\/+$/, '')
+const siteUrl = String(config.public.siteUrl || 'https://vihandata.ir').replace(/\/+$/, '')
 const siteName = computed(() =>
   currentLocale.value === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en
 )

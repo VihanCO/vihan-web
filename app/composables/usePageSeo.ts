@@ -17,7 +17,7 @@ export function usePageSeo(options: PageSeoOptions) {
   const localePath = useLocalePath()
   const config = useRuntimeConfig()
 
-  const siteUrl = String(config.public.siteUrl || 'https://vihan.tech').replace(/\/+$/, '')
+  const siteUrl = String(config.public.siteUrl || 'https://vihandata.ir').replace(/\/+$/, '')
 
   const title = computed(() => t(options.titleKey))
   const description = computed(() => t(options.descriptionKey))

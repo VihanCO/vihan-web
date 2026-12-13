@@ -17,7 +17,7 @@ export const siteConfig = {
     rawPhone: '+982112345678',
     mobile: '۰۹۱۸۵۶۲۱۵۶۷',
     rawMobile: '+989185621567',
-    email: 'info@vihan.tech',
+    email: 'info@vihandata.ir',
     address: {
       fa: 'تهران، خیابان آزادی، ناحیه نوآوری شریف، برج فناوری',
       en: 'Tech Tower, Sharif Innovation District, Azadi St, Tehran',
