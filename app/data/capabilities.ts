@@ -3,6 +3,7 @@ import type { LocalizedString } from '~/types'
 
 export interface CapabilityItem {
   id: string
+  serviceId: string
   title: LocalizedString
   description: LocalizedString
   iconName: 'ChartColumn' | 'BrainCircuit' | 'Cpu' | 'DatabaseZap'
@@ -14,6 +15,7 @@ export interface CapabilityItem {
 export const capabilities: CapabilityItem[] = [
   {
     id: 'business-analysis',
+    serviceId: 'data-bi',
     title: {
       fa: 'آنالیز کسب‌وکار',
       en: 'Business Intelligence',
@@ -31,6 +33,7 @@ export const capabilities: CapabilityItem[] = [
   },
   {
     id: 'modern-ai',
+    serviceId: 'ai-ml',
     title: {
       fa: 'هوشمندسازی نوین',
       en: 'Applied Machine Learning',
@@ -48,6 +51,7 @@ export const capabilities: CapabilityItem[] = [
   },
   {
     id: 'intelligent-automation',
+    serviceId: 'iot-ot',
     title: {
       fa: 'اتوماسیون هوشمند',
       en: 'Intelligent Automation',
@@ -65,6 +69,7 @@ export const capabilities: CapabilityItem[] = [
   },
   {
     id: 'big-data',
+    serviceId: 'data-bi',
     title: {
       fa: 'تحلیل داده‌های حجیم',
       en: 'Big Data Engineering',

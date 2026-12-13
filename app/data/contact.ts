@@ -59,7 +59,7 @@ export const contactOffice: ContactOffice = {
     linkedin: 'https://linkedin.com/company/vihan-tech',
     instagram: 'https://instagram.com/vihan_tech',
     twitter: 'https://x.com/vihan_tech',
-    github: 'https://github.com/vihan-tech',
+    github: 'https://github.com/VihanCO/',
   },
 }
 
@@ -69,6 +69,20 @@ export const contactSubjectOptions: ContactSubjectOption[] = [
     label: {
       fa: 'هوش مصنوعی و یادگیری ماشین',
       en: 'AI & Machine Learning',
+    },
+  },
+  {
+    id: 'iot-ot',
+    label: {
+      fa: 'اینترنت اشیا و سامانه‌های صنعتی (IoT/OT)',
+      en: 'IoT & Industrial OT Systems',
+    },
+  },
+  {
+    id: 'network-security',
+    label: {
+      fa: 'امنیت شبکه و زیرساخت',
+      en: 'Network & OT Security',
     },
   },
   {

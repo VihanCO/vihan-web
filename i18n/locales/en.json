@@ -20,7 +20,7 @@
     "badge": "Next-Gen Intelligent Solutions",
     "title": "From data to {highlight}",
     "title_highlight": "decisions",
-    "description": "Vihan builds custom software, mobile apps and AI systems for businesses, from data analytics and computer vision to web platforms.",
+    "description": "Vihan engineers custom AI systems, IoT & industrial OT platforms, network security solutions, and scalable web applications for modern businesses.",
     "cta_primary": "Request Consultation",
     "cta_secondary": "View Projects",
     "status_label": "Core Engine",
@@ -199,24 +199,29 @@
   },
   "seo": {
     "home": {
-      "title": "From Data to Decisions | Custom AI & Software Engineering",
-      "description": "Vihan Dade Gostar Zagros builds custom AI systems, data analytics, computer vision, mobile apps, and scalable web platforms for modern businesses."
+      "title": "AI, IoT/OT & Software Engineering",
+      "description": "Custom AI systems, Industrial IoT & OT engineering, AI-driven network security, data analytics, and scalable Nuxt web platforms built by Vihan.",
+      "keywords": "AI engineering, machine learning, industrial IoT, OT security, network security, embedded Linux, Nuxt web development, Vihan"
     },
     "services": {
-      "title": "Services & Technical Solutions",
-      "description": "Explore Vihan's specialized services in artificial intelligence, machine learning, intelligent automation, big data analytics, and enterprise software."
+      "title": "AI, IoT/OT & Network Security Services",
+      "description": "Explore Vihan's engineering services: applied AI & MLOps, modern web & mobile apps, BI analytics, Embedded Linux IoT/OT, and network security.",
+      "keywords": "AI development services, custom software engineering, embedded Linux Yocto, OT network security, intrusion detection, BI dashboards"
     },
     "projects": {
-      "title": "Projects & Portfolio",
-      "description": "Discover Vihan's benchmark projects across artificial intelligence, modern web platforms, and enterprise applications."
+      "title": "Portfolio & Engineering Case Studies",
+      "description": "Browse Vihan's projects across applied AI, power grid OT intrusion detection, Embedded Linux IoT gateways, IoMT security, and modern web apps.",
+      "keywords": "AI case studies, IoT gateway project, OT intrusion detection, network security portfolio, Nuxt 4 web apps"
     },
     "about": {
-      "title": "About Us",
-      "description": "Meet the team, vision, and engineering values behind Vihan Dade Gostar Zagros."
+      "title": "About Our Engineering Team",
+      "description": "Meet Vihan's specialists in applied AI, data science, network security, and Embedded Linux—our mission, values, and downloadable team CVs.",
+      "keywords": "about Vihan, AI engineering team, embedded Linux developer, network security researcher, Vihan Dade Gostar Zagros"
     },
     "contact": {
-      "title": "Contact Us & Free Consultation",
-      "description": "Get in touch with Vihan's engineering and AI specialists for a free technical consultation."
+      "title": "Contact Us & Technical Consultation",
+      "description": "Connect with Vihan's engineering leads for a free technical consultation on AI systems, IoT/OT integration, network security, or web apps.",
+      "keywords": "contact Vihan, AI consultation, custom software quote, IoT OT consulting, network security audit"
     }
   }
 }

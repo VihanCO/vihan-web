@@ -111,7 +111,7 @@ const { l, currentLocale, isRTL, onSwiperInit, handlePrev, handleNext } = useRtl
 
             <!-- متن بازخورد مشتری -->
             <p class="text-foreground/85 leading-relaxed text-base mb-8 grow italic font-medium">
-              «{{ item?.comment ? l(item.comment) : '' }}»
+              {{ currentLocale === 'fa' ? `«${item?.comment ? l(item.comment) : ''}»` : `“${item?.comment ? l(item.comment) : ''}”` }}
             </p>
 
             <!-- مشخصات و تصویر کاربر -->
@@ -119,10 +119,12 @@ const { l, currentLocale, isRTL, onSwiperInit, handlePrev, handleNext } = useRtl
               <img
                 :src="item?.avatar"
                 :alt="item?.name ? l(item.name) : ''"
+                width="52"
+                height="52"
                 class="w-13 h-13 rounded-full object-cover border-2 border-primary/20 ring-4 ring-background"
                 loading="lazy"
               />
-              <div class="flex flex-col text-right">
+              <div class="flex flex-col text-start">
                 <h4 class="font-black text-base text-foreground group-hover:text-primary transition-colors">
                   {{ item?.name ? l(item.name) : '' }}
                 </h4>

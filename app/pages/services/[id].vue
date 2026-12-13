@@ -73,6 +73,52 @@ const pageTitle = computed(() => (service.value ? l(service.value.title) : ''))
 const pageDescription = computed(() => (service.value ? l(service.value.detailedDescription) : ''))
 const canonicalUrl = computed(() => `${siteUrl}${localePath(`/services/${serviceId.value}`)}`)
 
+const serviceSchema = computed(() => {
+  if (!service.value) return ''
+  const isFa = currentLocale.value === 'fa'
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: pageTitle.value,
+        description: pageDescription.value,
+        url: canonicalUrl.value,
+        provider: { '@id': `${siteUrl}/#organization` },
+        areaServed: 'IR',
+        inLanguage: isFa ? 'fa-IR' : 'en-US',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: isFa ? 'صفحه اصلی' : 'Home',
+            item: `${siteUrl}${localePath('/')}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: isFa ? 'سرویس‌ها' : 'Services',
+            item: `${siteUrl}${localePath('/services')}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: pageTitle.value,
+            item: canonicalUrl.value,
+          },
+        ],
+      },
+    ],
+  })
+})
+
+const pageKeywords = computed(() =>
+  service.value ? service.value.features.map((f) => l(f)).join(', ') : ''
+)
+
 useSeoMeta({
   title: pageTitle,
   description: pageDescription,
@@ -83,15 +129,24 @@ useSeoMeta({
   ogSiteName: siteName,
   ogLocale: computed(() => (currentLocale.value === 'fa' ? 'fa_IR' : 'en_US')),
   ogImage: `${siteUrl}/favicon/icon-512.png`,
+  ogImageAlt: pageTitle,
   twitterCard: 'summary_large_image',
   twitterTitle: computed(() => `${pageTitle.value} | ${siteName.value}`),
   twitterDescription: pageDescription,
+  twitterImage: `${siteUrl}/favicon/icon-512.png`,
+  twitterImageAlt: pageTitle,
   robots: 'index, follow',
 })
 
-useHead({
-  link: [{ rel: 'canonical', href: canonicalUrl }],
-})
+useHead(() => ({
+  meta: pageKeywords.value ? [{ name: 'keywords', content: pageKeywords.value }] : [],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: serviceSchema.value,
+    },
+  ],
+}))
 </script>
 
 <template>
@@ -139,14 +194,12 @@ useHead({
           </p>
 
           <div class="pt-2 flex flex-wrap items-center gap-4">
-            <NuxtLink :to="localePath('/contact-us')">
-              <button
-                type="button"
-                class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm inline-flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-              >
-                <span>{{ $t('service_detail.cta_button') }}</span>
-                <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
-              </button>
+            <NuxtLink
+              :to="localePath('/contact-us')"
+              class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm inline-flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            >
+              <span>{{ $t('service_detail.cta_button') }}</span>
+              <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
             </NuxtLink>
           </div>
         </div>
@@ -252,14 +305,12 @@ useHead({
           {{ $t('service_detail.cta_description') }}
         </p>
         <div class="pt-2">
-          <NuxtLink :to="localePath('/contact-us')">
-            <button
-              type="button"
-              class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm inline-flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-            >
-              <span>{{ $t('service_detail.cta_button') }}</span>
-              <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
-            </button>
+          <NuxtLink
+            :to="localePath('/contact-us')"
+            class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm inline-flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          >
+            <span>{{ $t('service_detail.cta_button') }}</span>
+            <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
           </NuxtLink>
         </div>
       </div>

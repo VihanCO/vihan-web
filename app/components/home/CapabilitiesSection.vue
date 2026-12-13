@@ -88,7 +88,7 @@ const iconMap = {
             </p>
 
             <!-- لینک و دکمه کاوش سرویس -->
-            <NuxtLink :to="localePath('/services')" class="mt-auto">
+            <NuxtLink :to="localePath(`/services/${item.serviceId}`)" class="mt-auto">
               <div class="flex items-center justify-between cursor-pointer border-t border-border/50 pt-6 group/link">
                 <span class="text-sm font-bold whitespace-nowrap text-foreground/75 group-hover:text-primary transition-colors">
                   {{ $t('capabilities_section.explore') }}

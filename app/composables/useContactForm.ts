@@ -9,7 +9,44 @@ export interface ContactFormErrors {
   description?: string
 }
 
+const VALIDATION_MESSAGES = {
+  fa: {
+    name: 'لطفاً نام کامل خود را وارد کنید (حداقل ۲ کاراکتر).',
+    phoneRequired: 'لطفاً شماره تماس خود را وارد کنید.',
+    phoneInvalid: 'لطفاً یک شماره تماس یا موبایل معتبر وارد کنید.',
+    description: 'لطفاً توضیحاتی پیرامون پروژه یا ایده خود بنویسید (حداقل ۵ کاراکتر).',
+    submitError: 'خطایی در ثبت پیام رخ داد. لطفاً دوباره تلاش کنید.',
+  },
+  en: {
+    name: 'Please enter your full name (at least 2 characters).',
+    phoneRequired: 'Please enter your phone number.',
+    phoneInvalid: 'Please enter a valid phone or mobile number.',
+    description: 'Please provide a brief description of your project (at least 5 characters).',
+    submitError: 'An error occurred while sending your message. Please try again.',
+  },
+} as const
+
+function normalizeDigits(input: string): string {
+  return input
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+}
+
 export function useContactForm(initialValues?: Partial<ContactFormData>) {
+  let localeRef = ref('fa')
+  try {
+    // @ts-ignore
+    if (typeof useI18n === 'function') {
+      // @ts-ignore
+      const i18n = useI18n()
+      if (i18n?.locale) localeRef = i18n.locale
+    }
+  } catch {
+    // Fallback for isolated unit tests
+  }
+
+  const msg = () => (localeRef.value === 'en' ? VALIDATION_MESSAGES.en : VALIDATION_MESSAGES.fa)
+
   const form = reactive<ContactFormData>({
     name: initialValues?.name || '',
     phone: initialValues?.phone || '',
@@ -23,35 +60,32 @@ export function useContactForm(initialValues?: Partial<ContactFormData>) {
   const errorMessage = ref<string | null>(null)
 
   const validate = (): boolean => {
-    // پاک کردن خطاهای قبلی
     errors.name = undefined
     errors.phone = undefined
     errors.subject = undefined
     errors.description = undefined
     errorMessage.value = null
 
+    const m = msg()
     let isValid = true
 
-    // اعتبارسنجی نام
     if (!form.name || form.name.trim().length < 2) {
-      errors.name = 'لطفاً نام کامل خود را وارد کنید (حداقل ۲ کاراکتر).'
+      errors.name = m.name
       isValid = false
     }
 
-    // اعتبارسنجی شماره تماس (شماره موبایل یا تلفن معتبر حداقل ۸ رقم)
-    const phoneTrimmed = form.phone.trim().replace(/\s+/g, '')
+    const phoneTrimmed = normalizeDigits(form.phone).trim().replace(/\s+/g, '')
     const phoneRegex = /^(\+98|0)?9\d{9}$|^(\+98|0)\d{2,3}\d{7,8}$/
     if (!phoneTrimmed) {
-      errors.phone = 'لطفاً شماره تماس خود را وارد کنید.'
+      errors.phone = m.phoneRequired
       isValid = false
     } else if (phoneTrimmed.length < 8 || (!phoneRegex.test(phoneTrimmed) && phoneTrimmed.replace(/\D/g, '').length < 8)) {
-      errors.phone = 'لطفاً یک شماره تماس یا موبایل معتبر وارد کنید.'
+      errors.phone = m.phoneInvalid
       isValid = false
     }
 
-    // اعتبارسنجی توضیحات
     if (!form.description || form.description.trim().length < 5) {
-      errors.description = 'لطفاً توضیحاتی پیرامون پروژه یا ایده خود بنویسید (حداقل ۵ کاراکتر).'
+      errors.description = m.description
       isValid = false
     }
 
@@ -78,7 +112,7 @@ export function useContactForm(initialValues?: Partial<ContactFormData>) {
       isSubmitted.value = true
       return true
     } catch (err: any) {
-      errorMessage.value = err?.message || 'خطایی در ثبت پیام رخ داد. لطفاً دوباره تلاش کنید.'
+      errorMessage.value = err?.message || msg().submitError
       return false
     } finally {
       isSubmitting.value = false

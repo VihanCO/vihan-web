@@ -25,7 +25,12 @@ const jsonLd = computed(() => {
         name: isFa ? siteConfig.legalName.fa : siteConfig.legalName.en,
         alternateName: isFa ? siteConfig.name.fa : siteConfig.name.en,
         url: siteUrl,
-        logo: `${siteUrl}/logo.svg`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/favicon/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
         email: siteConfig.contact.email,
         telephone: siteConfig.contact.rawMobile,
         address: {
@@ -64,6 +69,7 @@ useHead(() => ({
     return titleChunk ? `${titleChunk} | ${siteName}` : siteName
   },
   meta: [
+    { name: 'theme-color', content: '#00b8c4' },
     ...(i18nHead.value.meta ?? []),
   ],
   link: [

@@ -28,12 +28,12 @@ export const siteConfig = {
     },
   },
   stats: {
-    specialists: '۴+', // تعداد واقعی اعضای تیم
-    projects: '۵+',    // تعداد پروژه‌های موفق توسعه‌یافته
-    technologies: '۱۰+', // پشته‌های فنی مدرن
+    specialists: { fa: '۵+', en: '5+' },
+    projects: { fa: '۱۵+', en: '15+' },
+    technologies: { fa: '۱۵+', en: '15+' },
   },
   socials: {
-    github: 'https://github.com/vihan-tech',
+    github: 'https://github.com/VihanCO/',
     linkedin: 'https://linkedin.com/company/vihan-tech',
     twitter: 'https://x.com/vihan_tech',
     instagram: 'https://instagram.com/vihan_tech',

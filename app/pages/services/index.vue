@@ -51,24 +51,20 @@ const localePath = useLocalePath()
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <a :href="`tel:${siteConfig.contact.rawMobile}`">
-            <button
-              type="button"
-              class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-            >
-              <PhoneCall class="h-4 w-4" />
-              <span>{{ $t('services_page.cta_call') }}</span>
-            </button>
+          <a
+            :href="`tel:${siteConfig.contact.rawMobile}`"
+            class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm inline-flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          >
+            <PhoneCall class="h-4 w-4" />
+            <span>{{ $t('services_page.cta_call') }}</span>
           </a>
 
-          <NuxtLink :to="localePath('/contact-us')">
-            <button
-              type="button"
-              class="h-13 px-8 rounded-full border border-border bg-card/60 hover:bg-secondary text-foreground font-bold text-sm flex items-center gap-2 transition-all cursor-pointer"
-            >
-              <span>{{ $t('services_page.cta_form') }}</span>
-              <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
-            </button>
+          <NuxtLink
+            :to="localePath('/contact-us')"
+            class="h-13 px-8 rounded-full border border-border bg-card/60 hover:bg-secondary text-foreground font-bold text-sm inline-flex items-center gap-2 transition-all cursor-pointer"
+          >
+            <span>{{ $t('services_page.cta_form') }}</span>
+            <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
           </NuxtLink>
         </div>
       </div>

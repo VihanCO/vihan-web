@@ -18,11 +18,15 @@ const localePath = useLocalePath()
             <img
               src="/logo.svg"
               :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
+              width="108"
+              height="36"
               class="h-9 w-auto dark:hidden object-contain"
             />
             <img
               src="/logo-dark.svg"
               :alt="locale === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en"
+              width="108"
+              height="36"
               class="h-9 w-auto hidden dark:block object-contain"
             />
             <span class="font-black text-xl tracking-tight text-foreground">
@@ -110,10 +114,26 @@ const localePath = useLocalePath()
           <div>
             <h4 class="font-bold text-foreground mb-6">{{ $t('footer.our_services') }}</h4>
             <ul class="space-y-4 text-sm text-muted-foreground">
-              <li>{{ locale === 'fa' ? 'هوش مصنوعی و داده' : 'AI & Data Intelligence' }}</li>
-              <li>{{ locale === 'fa' ? 'توسعه وب مدرن' : 'Modern Web Development' }}</li>
-              <li>{{ locale === 'fa' ? 'اپلیکیشن‌های تجاری' : 'Enterprise Applications' }}</li>
-              <li>{{ locale === 'fa' ? 'مشاوره فنی و معماری' : 'Technical Consultation' }}</li>
+              <li>
+                <NuxtLink :to="localePath('/services/ai-ml')" class="hover:text-primary transition-colors">
+                  {{ locale === 'fa' ? 'هوش مصنوعی و علم داده' : 'AI & Data Science' }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink :to="localePath('/services/iot-ot')" class="hover:text-primary transition-colors">
+                  {{ locale === 'fa' ? 'اینترنت اشیا و سامانه‌های صنعتی (IoT/OT)' : 'IoT & Industrial OT Systems' }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink :to="localePath('/services/network-security')" class="hover:text-primary transition-colors">
+                  {{ locale === 'fa' ? 'امنیت شبکه و زیرساخت' : 'Network & OT Security' }}
+                </NuxtLink>
+              </li>
+              <li>
+                <NuxtLink :to="localePath('/services/web-development')" class="hover:text-primary transition-colors">
+                  {{ locale === 'fa' ? 'توسعه وب و اپلیکیشن مدرن' : 'Modern Web & App Engineering' }}
+                </NuxtLink>
+              </li>
             </ul>
           </div>
         </div>

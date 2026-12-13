@@ -95,14 +95,12 @@ const iconMap: Record<string, any> = {
             {{ $t('services_page.request_service') }}
           </NuxtLink>
 
-          <NuxtLink :to="localePath(`/services/${service?.id}`)" class="w-full sm:w-auto shrink-0">
-            <button
-              type="button"
-              class="w-full sm:w-auto h-11 px-6 rounded-full bg-primary/10 text-primary border border-primary/25 hover:bg-primary hover:text-primary-foreground font-bold text-xs whitespace-nowrap flex items-center justify-center gap-2 transition-all cursor-pointer group/btn"
-            >
-              <span>{{ $t('service_detail.view_details') }}</span>
-              <ArrowLeft class="h-4 w-4 rtl:group-hover/btn:-translate-x-1 ltr:rotate-180 ltr:group-hover/btn:translate-x-1 transition-transform" />
-            </button>
+          <NuxtLink
+            :to="localePath(`/services/${service?.id}`)"
+            class="w-full sm:w-auto shrink-0 h-11 px-6 rounded-full bg-primary/10 text-primary border border-primary/25 hover:bg-primary hover:text-primary-foreground font-bold text-xs whitespace-nowrap inline-flex items-center justify-center gap-2 transition-all cursor-pointer group/btn"
+          >
+            <span>{{ $t('service_detail.view_details') }}</span>
+            <ArrowLeft class="h-4 w-4 rtl:group-hover/btn:-translate-x-1 ltr:rotate-180 ltr:group-hover/btn:translate-x-1 transition-transform" />
           </NuxtLink>
         </div>
       </div>

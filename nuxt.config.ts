@@ -39,6 +39,11 @@ export default defineNuxtConfig({
 
   nitro: {
     compressPublicAssets: true,
+    routeRules: {
+      '/images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/favicon/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/resumes/**': { headers: { 'cache-control': 'public, max-age=604800' } },
+    },
   },
 
   image: {

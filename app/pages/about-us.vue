@@ -40,19 +40,19 @@ const localePath = useLocalePath()
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-border/50">
             <div>
               <span class="text-3xl md:text-4xl font-black text-foreground tabular-nums">
-                {{ siteConfig.stats.specialists }}
+                {{ locale === 'fa' ? siteConfig.stats.specialists.fa : siteConfig.stats.specialists.en }}
               </span>
               <p class="text-xs md:text-sm text-muted-foreground font-semibold mt-1">{{ $t('about_page.stat_specialists') }}</p>
             </div>
             <div>
               <span class="text-3xl md:text-4xl font-black text-primary tabular-nums">
-                {{ siteConfig.stats.projects }}
+                {{ locale === 'fa' ? siteConfig.stats.projects.fa : siteConfig.stats.projects.en }}
               </span>
               <p class="text-xs md:text-sm text-muted-foreground font-semibold mt-1">{{ $t('about_page.stat_projects') }}</p>
             </div>
             <div>
               <span class="text-3xl md:text-4xl font-black text-foreground tabular-nums">
-                {{ siteConfig.stats.technologies }}
+                {{ locale === 'fa' ? siteConfig.stats.technologies.fa : siteConfig.stats.technologies.en }}
               </span>
               <p class="text-xs md:text-sm text-muted-foreground font-semibold mt-1">{{ $t('about_page.stat_technologies') }}</p>
             </div>
@@ -100,14 +100,12 @@ const localePath = useLocalePath()
         <p class="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">
           {{ $t('about_page.cta_description') }}
         </p>
-        <NuxtLink :to="localePath('/contact-us')">
-          <button
-            type="button"
-            class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm inline-flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-          >
-            <span>{{ $t('about_page.cta_button') }}</span>
-            <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
-          </button>
+        <NuxtLink
+          :to="localePath('/contact-us')"
+          class="h-13 px-8 rounded-full bg-primary text-primary-foreground font-black text-sm inline-flex items-center gap-2.5 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          <span>{{ $t('about_page.cta_button') }}</span>
+          <ArrowLeft class="h-4 w-4 rtl:rotate-0 ltr:rotate-180" />
         </NuxtLink>
       </div>
     </section>

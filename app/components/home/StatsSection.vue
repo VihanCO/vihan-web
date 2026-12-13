@@ -58,7 +58,7 @@ const localePath = useLocalePath()
               <Users class="h-9 w-9" />
             </div>
             <span class="text-5xl font-black tracking-tight text-foreground tabular-nums">
-              {{ siteConfig.stats.specialists }}
+              {{ locale === 'fa' ? siteConfig.stats.specialists.fa : siteConfig.stats.specialists.en }}
             </span>
             <p class="text-muted-foreground font-bold mt-2 text-sm md:text-base">
               {{ $t('stats_section.specialists_label') }}
@@ -75,7 +75,7 @@ const localePath = useLocalePath()
               <BriefcaseBusiness class="h-9 w-9" />
             </div>
             <span class="text-5xl font-black tracking-tight text-primary tabular-nums">
-              {{ siteConfig.stats.projects }}
+              {{ locale === 'fa' ? siteConfig.stats.projects.fa : siteConfig.stats.projects.en }}
             </span>
             <p class="text-primary font-black mt-2 text-sm md:text-base">
               {{ $t('stats_section.projects_label') }}
@@ -92,7 +92,7 @@ const localePath = useLocalePath()
               <Layers class="h-9 w-9" />
             </div>
             <span class="text-5xl font-black tracking-tight text-foreground tabular-nums">
-              {{ siteConfig.stats.technologies }}
+              {{ locale === 'fa' ? siteConfig.stats.technologies.fa : siteConfig.stats.technologies.en }}
             </span>
             <p class="text-muted-foreground font-bold mt-2 text-sm md:text-base">
               {{ $t('stats_section.technologies_label') }}
@@ -102,14 +102,12 @@ const localePath = useLocalePath()
 
         <!-- دکمه هدایت به صفحه درباره ما -->
         <div class="mt-6">
-          <NuxtLink :to="localePath('/about-us')">
-            <button
-              type="button"
-              class="h-14 md:h-16 px-10 md:px-12 rounded-full bg-primary text-primary-foreground font-black text-base md:text-lg flex items-center justify-center gap-3 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer group"
-            >
-              <span>{{ $t('stats_section.cta') }}</span>
-              <ArrowLeft class="h-5 w-5 rtl:group-hover:-translate-x-1.5 ltr:rotate-180 ltr:group-hover:translate-x-1.5 transition-transform" />
-            </button>
+          <NuxtLink
+            :to="localePath('/about-us')"
+            class="h-14 md:h-16 px-10 md:px-12 rounded-full bg-primary text-primary-foreground font-black text-base md:text-lg inline-flex items-center justify-center gap-3 shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer group"
+          >
+            <span>{{ $t('stats_section.cta') }}</span>
+            <ArrowLeft class="h-5 w-5 rtl:group-hover:-translate-x-1.5 ltr:rotate-180 ltr:group-hover:translate-x-1.5 transition-transform" />
           </NuxtLink>
         </div>
       </div>

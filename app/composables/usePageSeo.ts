@@ -5,14 +5,15 @@ import { siteConfig } from '~/data/site-config'
 interface PageSeoOptions {
   titleKey: string
   descriptionKey: string
+  keywordsKey?: string
   path: string
 }
 
 /**
- * Sets localized title, meta description, OpenGraph, Twitter, and canonical URL for a page.
+ * Sets localized title, meta description, keywords, OpenGraph, and Twitter tags for a page.
  */
 export function usePageSeo(options: PageSeoOptions) {
-  const { t, locale } = useI18n()
+  const { t, te, locale } = useI18n()
   const localePath = useLocalePath()
   const config = useRuntimeConfig()
 
@@ -20,6 +21,8 @@ export function usePageSeo(options: PageSeoOptions) {
 
   const title = computed(() => t(options.titleKey))
   const description = computed(() => t(options.descriptionKey))
+  const derivedKeywordsKey = options.keywordsKey || options.titleKey.replace(/\.title$/, '.keywords')
+  const keywords = computed(() => (te(derivedKeywordsKey) ? t(derivedKeywordsKey) : undefined))
   const siteName = computed(() =>
     locale.value === 'fa' ? siteConfig.legalName.fa : siteConfig.legalName.en
   )
@@ -40,19 +43,16 @@ export function usePageSeo(options: PageSeoOptions) {
     ogSiteName: siteName,
     ogLocale: computed(() => (locale.value === 'fa' ? 'fa_IR' : 'en_US')),
     ogImage,
+    ogImageAlt: fullTitle,
     twitterCard: 'summary_large_image',
     twitterTitle: fullTitle,
     twitterDescription: description,
     twitterImage: ogImage,
+    twitterImageAlt: fullTitle,
     robots: 'index, follow',
   })
 
-  useHead({
-    link: [
-      {
-        rel: 'canonical',
-        href: canonicalUrl,
-      },
-    ],
-  })
+  useHead(() => ({
+    meta: keywords.value ? [{ name: 'keywords', content: keywords.value }] : [],
+  }))
 }
