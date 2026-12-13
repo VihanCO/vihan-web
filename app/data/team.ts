@@ -9,13 +9,14 @@ export const teamMembers: TeamMember[] = [
       en: 'Hosna Ghahramani',
     },
     role: {
-      fa: 'مدیر عامل و متخصص AI',
-      en: 'CEO & AI Specialist',
+      fa: 'مهندس و پژوهشگر هوش مصنوعی',
+      en: 'AI Engineer & Researcher',
     },
     bio: {
-      fa: 'مهندس یادگیری ماشین و سیستم‌های هوشمند',
-      en: 'Machine Learning & Intelligent Systems Engineer',
+      fa: 'متخصص یادگیری عمیق، MLOps، اتوماسیون فرآیندها با n8n، توسعه سرویس‌های FastAPI و امنیت شبکه‌های هوشمند.',
+      en: 'Specializing in Deep Learning, MLOps, FastAPI microservices, n8n workflow automation, and intelligent network security.',
     },
+    skills: ['Deep Learning', 'FastAPI & Docker', 'MLOps & n8n'],
     avatar: 'https://github.com/Hosnaqh9.png',
     resume: '/resumes/hosna-ghahramani-cv.pdf',
     socials: {
@@ -30,13 +31,14 @@ export const teamMembers: TeamMember[] = [
       en: 'Mahdiyeh Velayi',
     },
     role: {
-      fa: 'ارشد توسعه نرم‌افزار',
-      en: 'Senior Software Engineer',
+      fa: 'مهندس هوش مصنوعی و امنیت شبکه',
+      en: 'AI Engineer & Network Specialist',
     },
     bio: {
-      fa: 'عاشق معماری سیستم‌های توزیع شده',
-      en: 'Passionate about distributed systems architecture',
+      fa: 'پژوهشگر و مدرس دانشگاه؛ متخصص یادگیری عمیق، پایش هوشمند و تشخیص ناهنجاری شبکه و امنیت سامانه‌های IoMT و IIoT.',
+      en: 'AI researcher and university lecturer focused on deep learning, AI-assisted network anomaly detection, and IoMT/IIoT security.',
     },
+    skills: ['Deep Learning', 'Network Security', 'Federated Learning'],
     avatar: '/team/member2.jpg',
     resume: '/resumes/mahdiyeh-velayi-cv.pdf',
     socials: {
@@ -45,21 +47,22 @@ export const teamMembers: TeamMember[] = [
     },
   },
   {
-    id: 'fardin-deregeh',
+    id: 'fardin-piroozi',
     name: {
-      fa: 'فردین درکه',
-      en: 'Fardin Deregeh',
+      fa: 'فردین پیروزی',
+      en: 'Fardin Piroozi',
     },
     role: {
-      fa: 'متخصص هوش مصنوعی',
-      en: 'AI Specialist',
+      fa: 'مهندس علم داده و هوش مصنوعی',
+      en: 'Data Science & AI Engineer',
     },
     bio: {
-      fa: 'تمرکز بر روی بینایی ماشین و شبکه‌های عصبی.',
-      en: 'Focused on computer vision and neural networks.',
+      fa: 'متخصص علم داده، بینایی ماشین، پردازش زبان طبیعی (NLP)، تحلیل سری‌های زمانی و طراحی ایجنت‌های هوشمند.',
+      en: 'Focused on data science, computer vision, Persian NLP, time-series forecasting, and production LLM automation agents.',
     },
+    skills: ['Computer Vision', 'NLP & LLMs', 'Data Science'],
     avatar: 'https://github.com/Im-Fardin.png',
-    resume: '/resumes/fardin-derege-cv.pdf',
+    resume: '/resumes/fardin-piroozi-cv.pdf',
     socials: {
       github: 'https://github.com/Im-Fardin',
       linkedin: 'https://www.linkedin.com/in/fardin-deregeh/',
@@ -72,13 +75,14 @@ export const teamMembers: TeamMember[] = [
       en: 'Mersad Karimi',
     },
     role: {
-      fa: 'Embedded Linux Developer',
+      fa: 'توسعه‌دهنده لینوکس نهفته (Embedded Linux)',
       en: 'Embedded Linux Developer',
     },
     bio: {
-      fa: 'علاقه‌مند به یکپارچه‌سازی سیستم‌ها',
-      en: 'Enthusiastic about systems integration and embedded architectures',
+      fa: 'متخصص یکپارچه‌سازی سیستم‌های لینوکس نهفته، سفارشی‌سازی بوت‌لودر U-Boot، بیلد سیستم‌های Yocto و طراحی سیستم‌های بلادرنگ.',
+      en: 'Specialized in Embedded Linux integration, U-Boot customization, Yocto build systems, and real-time PREEMPT-RT architectures.',
     },
+    skills: ['Embedded Linux', 'Yocto & U-Boot', 'PREEMPT-RT'],
     avatar: 'https://github.com/xmersad.png',
     resume: '/resumes/Mersad-Karimi-cv.pdf',
     socials: {
@@ -93,13 +97,14 @@ export const teamMembers: TeamMember[] = [
       en: 'Omidreza Shahbazi',
     },
     role: {
-      fa: 'توسعه‌دهنده Full-stack',
-      en: 'Full-Stack Developer',
+      fa: 'توسعه‌دهنده فول‌استک وب',
+      en: 'Full-Stack Web Developer',
     },
     bio: {
-      fa: 'عاشق معماری سیستم‌های توزیع شده و Nuxt.',
-      en: 'Passionate about distributed systems architecture and Nuxt.',
+      fa: 'متخصص توسعه وب مدرن با Nuxt 4، TypeScript و NestJS و یکپارچه‌سازی مدل‌های هوش مصنوعی با رابط‌های کاربری مقیاس‌پذیر.',
+      en: 'Specializing in Nuxt 4, TypeScript, and NestJS architectures, bridging machine learning models with scalable web interfaces.',
     },
+    skills: ['Nuxt 4 & Vue 3', 'TypeScript & NestJS', 'AI Web Integration'],
     avatar: 'https://github.com/itzOmidReza.png',
     resume: '/resumes/omidreza-shahbazi-cv.pdf',
     socials: {
