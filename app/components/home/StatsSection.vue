@@ -17,9 +17,9 @@ const localePath = useLocalePath()
     <div
       class="max-w-7xl mx-auto relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] bg-secondary/30 dark:bg-secondary/15 border border-border/50 backdrop-blur-xl p-8 sm:p-12 lg:p-20 shadow-2xl transition-all duration-500"
     >
-      <!-- هاله‌های رنگی نئونی پس‌زمینه کارت -->
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+      <!-- هاله‌های رنگی نئونی پس‌زمینه کارت بدون بار blur روی GPU -->
+      <div class="absolute -top-24 -end-24 w-96 h-96 bg-[radial-gradient(circle,color-mix(in_oklch,var(--primary)_14%,transparent)_0%,transparent_70%)] pointer-events-none"></div>
+      <div class="absolute -bottom-24 -start-24 w-96 h-96 bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_70%)] pointer-events-none"></div>
 
       <div class="flex flex-col justify-center items-center gap-10 relative z-10 max-w-5xl mx-auto">
         <!-- تیتر و توضیح ماموریت تیم -->

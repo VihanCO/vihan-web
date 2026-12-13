@@ -154,3 +154,8 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
